@@ -1,0 +1,2574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Eliana — Stillness Flow Prototype (390×844)</title>
+<style>
+  :root {
+    --serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Palatino, Georgia, 'Times New Roman', serif;
+    --sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    --ease-still: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Outer studio desk */
+    --desk-bg: #EAE6DF;
+    --desk-ink: #38332C;
+    --desk-muted: #787065;
+    --desk-border: rgba(56, 51, 44, 0.12);
+    --desk-pill: rgba(255, 255, 255, 0.65);
+
+    /* Phone Morning (Parchment) Theme */
+    --bg: #F6F2EA;
+    --bg-elevated: #FBF8F2;
+    --bg-subtle: #EDE7DC;
+    --bg-glow: rgba(226, 188, 134, 0.24);
+    --bg-glow-2: rgba(145, 162, 135, 0.14);
+    --ink: #27231E;
+    --ink-soft: #5A5349;
+    --ink-muted: #8A8174;
+    --line: rgba(39, 35, 30, 0.10);
+    --line-strong: rgba(39, 35, 30, 0.18);
+    --accent: #5C6B57;       /* Quiet olive-sage */
+    --accent-soft: rgba(92, 107, 87, 0.12);
+    --accent-ink: #FAF8F4;
+    --clay: #9C7152;         /* Warm terracotta-ink underline */
+    --clay-soft: rgba(156, 113, 82, 0.12);
+    --sheet-scrim: rgba(28, 24, 19, 0.34);
+    --selah-bg: #26231F;
+    --selah-ink: #EDE7DD;
+    --selah-muted: #9C9386;
+    --selah-ring: rgba(237, 231, 221, 0.22);
+    --selah-ring-active: #C8B08E;
+    --shadow-soft: 0 10px 30px rgba(39, 35, 30, 0.06);
+  }
+
+  /* Night (Lamp-lit Ink) Theme inside phone + studio */
+  body.night {
+    --desk-bg: #121110;
+    --desk-ink: #E5DED3;
+    --desk-muted: #8E867B;
+    --desk-border: rgba(229, 222, 211, 0.12);
+    --desk-pill: rgba(255, 255, 255, 0.06);
+
+    --bg: #171614;
+    --bg-elevated: #201E1B;
+    --bg-subtle: #26231F;
+    --bg-glow: rgba(196, 152, 99, 0.13);
+    --bg-glow-2: rgba(122, 140, 116, 0.10);
+    --ink: #ECE6DC;
+    --ink-soft: #B5ACA0;
+    --ink-muted: #7C746A;
+    --line: rgba(236, 230, 220, 0.10);
+    --line-strong: rgba(236, 230, 220, 0.19);
+    --accent: #8FA188;
+    --accent-soft: rgba(143, 161, 136, 0.15);
+    --accent-ink: #171614;
+    --clay: #CFA17A;
+    --clay-soft: rgba(207, 161, 122, 0.15);
+    --sheet-scrim: rgba(0, 0, 0, 0.58);
+    --selah-bg: #0E0D0C;
+    --selah-ink: #E6DFD4;
+    --selah-muted: #7A7268;
+    --selah-ring: rgba(230, 223, 212, 0.15);
+    --selah-ring-active: #CFA17A;
+    --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: var(--desk-bg);
+    color: var(--desk-ink);
+    font-family: var(--sans);
+    transition: background 650ms var(--ease-still), color 650ms var(--ease-still);
+  }
+
+  .studio {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px 32px;
+    gap: 18px;
+  }
+
+  /* Presenter Controls (outside the 390x844 phone) */
+  .studio-bar {
+    width: 100%;
+    max-width: 760px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 10px 14px;
+    border-radius: 14px;
+    background: var(--desk-pill);
+    border: 1px solid var(--desk-border);
+    backdrop-filter: blur(8px);
+  }
+
+  .studio-brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .studio-brand strong {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 0.01em;
+  }
+  .studio-brand span {
+    font-size: 12px;
+    color: var(--desk-muted);
+  }
+
+  .studio-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .studio-step-btn {
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--desk-muted);
+    font-family: var(--sans);
+    font-size: 12px;
+    padding: 5px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 260ms var(--ease-still);
+  }
+  .studio-step-btn:hover { color: var(--desk-ink); background: rgba(128,128,128,0.08); }
+  .studio-step-btn.active {
+    color: var(--desk-ink);
+    background: var(--desk-bg);
+    border-color: var(--desk-border);
+    font-weight: 500;
+  }
+
+  .theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid var(--desk-border);
+    background: var(--desk-bg);
+  }
+  .theme-switch button {
+    border: 0;
+    background: transparent;
+    color: var(--desk-muted);
+    font-size: 11.5px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: var(--sans);
+    transition: all 250ms var(--ease-still);
+  }
+  .theme-switch button.active {
+    background: var(--desk-ink);
+    color: var(--desk-bg);
+    font-weight: 500;
+  }
+
+  /* 390 x 844 Phone Frame */
+  .phone-shell {
+    position: relative;
+    padding: 10px;
+    border-radius: 52px;
+    background: linear-gradient(155deg, #2D2A26 0%, #1B1917 100%);
+    box-shadow:
+      0 32px 80px rgba(0, 0, 0, 0.24),
+      0 4px 14px rgba(0, 0, 0, 0.12),
+      inset 0 1px 1px rgba(255, 255, 255, 0.16);
+  }
+
+  .phone {
+    position: relative;
+    width: 390px;
+    height: 844px;
+    border-radius: 42px;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--ink);
+    transition: background 650ms var(--ease-still), color 650ms var(--ease-still);
+    user-select: none;
+  }
+
+  /* Subtle warm paper/linen atmosphere */
+  .phone::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 95% 48% at 50% -6%, var(--bg-glow), transparent 70%),
+      radial-gradient(ellipse 75% 42% at 88% 102%, var(--bg-glow-2), transparent 65%);
+    z-index: 0;
+    transition: background 700ms var(--ease-still);
+  }
+
+  /* Faint paper grain via inline SVG data URI (no external request) */
+  .phone::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    z-index: 1;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Status bar + Dynamic island */
+  .status-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50px;
+    padding: 15px 28px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+    z-index: 30;
+    pointer-events: none;
+    transition: color 600ms var(--ease-still);
+  }
+  .phone.in-selah .status-bar { color: var(--selah-ink); }
+  .phone.in-benediction .status-bar { color: var(--ink-muted); }
+
+  .notch {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 112px;
+    height: 30px;
+    border-radius: 20px;
+    background: #0D0C0B;
+    z-index: 31;
+    pointer-events: none;
+  }
+
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    opacity: 0.85;
+  }
+
+  /* Home indicator */
+  .home-bar {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 126px;
+    height: 4.5px;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.22;
+    z-index: 35;
+    pointer-events: none;
+  }
+  .phone.in-selah .home-bar { background: var(--selah-ink); opacity: 0.2; }
+
+  /* Screen stack */
+  .screen {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 58px 26px 26px;
+    display: flex;
+    flex-direction: column;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(10px);
+    transition: opacity 620ms var(--ease-still), transform 620ms var(--ease-still);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+  .screen::-webkit-scrollbar { display: none; }
+  .screen.active {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    z-index: 5;
+  }
+
+  /* Shared typography & controls */
+  .serif { font-family: var(--serif); }
+  .eyebrow {
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+
+  .top-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 36px;
+    margin-bottom: 12px;
+  }
+
+  .icon-btn {
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 6px 4px;
+    font-size: 13px;
+    font-family: var(--sans);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: color 250ms var(--ease-still), opacity 250ms;
+  }
+  .icon-btn:hover { color: var(--ink); }
+
+  .text-link {
+    border: 0;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 13px;
+    font-family: var(--sans);
+    cursor: pointer;
+    padding: 6px 2px;
+    transition: color 260ms var(--ease-still);
+  }
+  .text-link:hover { color: var(--ink); }
+
+  .primary-btn {
+    width: 100%;
+    border: 0;
+    border-radius: 999px;
+    padding: 15px 22px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    transition: transform 240ms var(--ease-still), opacity 240ms, background 350ms;
+    box-shadow: 0 6px 20px rgba(92, 107, 87, 0.22);
+  }
+  .primary-btn:active { transform: scale(0.985); }
+  .primary-btn:hover { opacity: 0.94; }
+
+  .quiet-btn {
+    width: 100%;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 13px 20px;
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 280ms var(--ease-still), border-color 280ms;
+  }
+  .quiet-btn:hover { background: var(--bg-subtle); }
+
+  /* Progress hairlines */
+  .progress-dots {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .progress-dots span {
+    width: 18px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--line-strong);
+    transition: background 450ms var(--ease-still), width 450ms var(--ease-still);
+  }
+  .progress-dots span.done { background: var(--accent); opacity: 0.55; }
+  .progress-dots span.now { background: var(--accent); width: 26px; }
+
+  /* =========================================================
+     SCREEN 1: THRESHOLD (CALM HOME)
+     ========================================================= */
+  .wordmark {
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    color: var(--ink);
+  }
+
+  .bible-escape {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elevated);
+    color: var(--ink-soft);
+    font-size: 12.5px;
+    font-family: var(--sans);
+    cursor: pointer;
+    transition: all 280ms var(--ease-still);
+  }
+  .bible-escape:hover { border-color: var(--accent); color: var(--ink); }
+
+  .threshold-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px 6px 24px;
+  }
+
+  .motif-wrap {
+    width: 128px;
+    height: 86px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+  }
+
+  .kept-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: all 500ms var(--ease-still);
+    pointer-events: none;
+  }
+  .kept-badge.visible { opacity: 1; transform: translateY(0); }
+  .kept-badge i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: inline-block;
+  }
+
+  .threshold-greeting {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin: 0 0 14px;
+  }
+
+  .threshold-headline {
+    font-family: var(--serif);
+    font-size: 31px;
+    line-height: 1.24;
+    font-weight: 400;
+    color: var(--ink);
+    margin: 0 0 14px;
+    max-width: 300px;
+  }
+
+  .threshold-sub {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    margin: 0 0 34px;
+    max-width: 280px;
+  }
+
+  .threshold-actions {
+    width: 100%;
+    max-width: 290px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .quick-paths {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding-top: 4px;
+  }
+  .quick-paths button {
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-family: var(--sans);
+    cursor: pointer;
+    padding: 4px 2px;
+    border-bottom: 1px solid transparent;
+    transition: all 260ms var(--ease-still);
+  }
+  .quick-paths button:hover { color: var(--ink); border-bottom-color: var(--line-strong); }
+  .quick-paths .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--line-strong); }
+
+  /* Quiet bottom dock proving Stillness lives cleanly alongside Eliana's rooms */
+  .dock {
+    margin: 0 -26px -26px;
+    padding: 12px 18px 26px;
+    border-top: 1px solid var(--line);
+    background: var(--bg-elevated);
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+  }
+  .dock-item {
+    border: 0;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    color: var(--ink-muted);
+    font-size: 10.5px;
+    font-family: var(--sans);
+    padding: 4px 2px;
+    cursor: pointer;
+    transition: color 250ms;
+  }
+  .dock-item.active { color: var(--accent); font-weight: 500; }
+  .dock-item:hover { color: var(--ink); }
+
+  /* =========================================================
+     SCREEN 2: LAY DOWN (SILENCE THE LIES)
+     ========================================================= */
+  .lay-head {
+    margin: 10px 0 22px;
+  }
+  .lay-head h2 {
+    font-family: var(--serif);
+    font-size: 27px;
+    line-height: 1.24;
+    font-weight: 400;
+    margin: 0 0 8px;
+  }
+  .lay-head p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .lie-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 18px;
+  }
+
+  .lie-card {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--line);
+    background: var(--bg-elevated);
+    border-radius: 15px;
+    padding: 13px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    cursor: pointer;
+    transition: all 320ms var(--ease-still);
+  }
+  .lie-card:hover { border-color: var(--line-strong); }
+  .lie-card.selected {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .lie-quote {
+    font-family: var(--serif);
+    font-size: 16.5px;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 2px;
+  }
+  .lie-tag {
+    font-size: 12px;
+    color: var(--ink-muted);
+    display: block;
+  }
+  .lie-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-strong);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 300ms var(--ease-still);
+  }
+  .lie-card.selected .lie-check {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  .door-note-wrap {
+    margin-bottom: 18px;
+  }
+  .door-note {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: var(--bg-elevated);
+    color: var(--ink);
+    border-radius: 14px;
+    padding: 12px 14px;
+    font-family: var(--sans);
+    font-size: 13.5px;
+    outline: none;
+    transition: border-color 280ms;
+  }
+  .door-note::placeholder { color: var(--ink-muted); }
+  .door-note:focus { border-color: var(--accent); }
+  .ephemeral-hint {
+    margin: 7px 4px 0;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+  }
+
+  .spacer { flex: 1; }
+
+  /* =========================================================
+     SCREEN 3: DOWNSHIFT (BREATHE / DROP YOUR HANDS)
+     ========================================================= */
+  .breathe-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    padding: 8px 0 18px;
+  }
+
+  .dissolving-lie {
+    min-height: 62px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    transition: opacity 1400ms var(--ease-still), filter 1400ms var(--ease-still), transform 1400ms var(--ease-still);
+  }
+  .dissolving-lie .eyebrow { margin-bottom: 6px; }
+  .dissolving-lie .lie-echo {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 19px;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+  .dissolving-lie.fade-1 { opacity: 0.62; filter: blur(0.6px); transform: translateY(-3px); }
+  .dissolving-lie.fade-2 { opacity: 0.30; filter: blur(1.6px); transform: translateY(-7px); }
+  .dissolving-lie.fade-3 { opacity: 0.08; filter: blur(3px); transform: translateY(-12px); }
+
+  .breath-orb-btn {
+    position: relative;
+    width: 224px;
+    height: 224px;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    outline: none;
+    touch-action: none;
+  }
+
+  .orb-ring {
+    position: absolute;
+    border-radius: 50%;
+    transition: transform 3400ms cubic-bezier(0.37, 0, 0.25, 1), opacity 1800ms ease;
+  }
+  .orb-outer {
+    width: 196px;
+    height: 196px;
+    background: radial-gradient(circle, var(--accent-soft) 0%, transparent 72%);
+    transform: scale(0.84);
+  }
+  .orb-mid {
+    width: 152px;
+    height: 152px;
+    border: 1px solid var(--accent);
+    opacity: 0.28;
+    transform: scale(0.86);
+  }
+  .orb-core {
+    width: 118px;
+    height: 118px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--accent);
+    box-shadow: var(--shadow-soft);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+    transition: transform 3400ms cubic-bezier(0.37, 0, 0.25, 1), background 600ms;
+    z-index: 2;
+  }
+
+  .breath-orb-btn.inhaling .orb-outer { transform: scale(1.24); opacity: 1; }
+  .breath-orb-btn.inhaling .orb-mid   { transform: scale(1.18); opacity: 0.55; }
+  .breath-orb-btn.inhaling .orb-core  { transform: scale(1.12); background: var(--accent-soft); }
+
+  .breath-orb-btn.exhaling .orb-outer { transform: scale(0.76); opacity: 0.55; }
+  .breath-orb-btn.exhaling .orb-mid   { transform: scale(0.80); opacity: 0.22; }
+  .breath-orb-btn.exhaling .orb-core  { transform: scale(0.92); background: var(--bg-elevated); }
+
+  .orb-verb {
+    font-family: var(--serif);
+    font-size: 18px;
+    color: var(--ink);
+    line-height: 1.2;
+  }
+  .orb-sub {
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-top: 4px;
+  }
+
+  .breath-cue {
+    font-family: var(--serif);
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--ink);
+    max-width: 290px;
+    min-height: 54px;
+    margin: 0;
+    transition: opacity 400ms ease;
+  }
+
+  .breath-meta {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .breath-pips {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .breath-pip {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    border: 1px solid var(--accent);
+    background: transparent;
+    transition: background 500ms var(--ease-still);
+  }
+  .breath-pip.filled { background: var(--accent); }
+
+  .breath-footer-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 4px;
+  }
+
+  /* =========================================================
+     SCREEN 4: SANCTUARY (THE WORD + HEBREW/GREEK TAP)
+     ========================================================= */
+  .sanctuary-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 4px 2px 16px;
+  }
+
+  .truth-banner {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .truth-banner .eyebrow { margin-bottom: 8px; display: block; }
+  .truth-whisper {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--ink-soft);
+    margin: 0;
+  }
+
+  .scripture-passage {
+    font-family: var(--serif);
+    font-size: 24px;
+    line-height: 1.56;
+    color: var(--ink);
+    margin: 0 0 18px;
+    letter-spacing: -0.005em;
+  }
+
+  .lex-trigger {
+    position: relative;
+    display: inline;
+    color: var(--ink);
+    background: var(--clay-soft);
+    border-bottom: 1.5px dotted var(--clay);
+    border-radius: 4px 4px 0 0;
+    padding: 0 4px 1px;
+    cursor: pointer;
+    transition: background 260ms var(--ease-still);
+  }
+  .lex-trigger:hover { background: rgba(156, 113, 82, 0.22); }
+
+  .scripture-ref-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 26px;
+  }
+  .scripture-ref {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  .word-hint-pill {
+    border: 1px solid var(--line-strong);
+    background: var(--bg-elevated);
+    color: var(--clay);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-family: var(--sans);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 280ms var(--ease-still);
+  }
+  .word-hint-pill:hover { border-color: var(--clay); background: var(--clay-soft); }
+  .word-hint-pill .orig-chip {
+    font-family: var(--serif);
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .sanctuary-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding-bottom: 10px;
+  }
+
+  .eliana-doors {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .door-btn {
+    border: 1px solid var(--line);
+    background: var(--bg-elevated);
+    color: var(--ink-soft);
+    border-radius: 12px;
+    padding: 10px 8px;
+    font-size: 12.5px;
+    font-family: var(--sans);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 260ms var(--ease-still);
+  }
+  .door-btn:hover { border-color: var(--line-strong); color: var(--ink); }
+
+  /* Contemplative Hebrew/Greek Bottom Sheet */
+  .sheet-scrim {
+    position: absolute;
+    inset: 0;
+    background: var(--sheet-scrim);
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 420ms var(--ease-still);
+  }
+  .sheet-scrim.open { opacity: 1; pointer-events: auto; }
+
+  .lex-sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    background: var(--bg-elevated);
+    border-top: 1px solid var(--line-strong);
+    border-radius: 26px 26px 0 0;
+    padding: 12px 26px 34px;
+    transform: translateY(105%);
+    transition: transform 520ms var(--ease-still);
+    box-shadow: 0 -16px 40px rgba(0,0,0,0.16);
+  }
+  .lex-sheet.open { transform: translateY(0); }
+
+  .sheet-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--line-strong);
+    margin: 0 auto 18px;
+  }
+  .lex-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+  .lex-original {
+    font-family: var(--serif);
+    font-size: 32px;
+    color: var(--clay);
+    line-height: 1.1;
+  }
+  .lex-lang {
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+  .lex-translit {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--ink);
+    margin: 0 0 12px;
+  }
+  .lex-root-box {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    color: var(--ink);
+    margin-bottom: 14px;
+  }
+  .lex-root-box strong { color: var(--clay); font-weight: 600; }
+  .lex-reflection {
+    font-size: 14.5px;
+    line-height: 1.62;
+    color: var(--ink-soft);
+    margin: 0 0 20px;
+  }
+  .lex-sheet-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .study-bridge-btn {
+    border: 1px solid var(--line-strong);
+    background: transparent;
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 10px 15px;
+    font-size: 13px;
+    font-family: var(--sans);
+    cursor: pointer;
+    transition: all 250ms;
+  }
+  .study-bridge-btn:hover { background: var(--bg-subtle); }
+
+  /* =========================================================
+     SCREEN 5: SELAH (UNSCRIPTED SILENCE)
+     ========================================================= */
+  .screen-selah {
+    background: var(--selah-bg);
+    color: var(--selah-ink);
+  }
+  .screen-selah .icon-btn,
+  .screen-selah .text-link { color: var(--selah-muted); }
+  .screen-selah .icon-btn:hover,
+  .screen-selah .text-link:hover { color: var(--selah-ink); }
+
+  .selah-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    text-align: center;
+    padding: 14px 6px 20px;
+  }
+
+  .selah-anchor {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.48;
+    color: var(--selah-ink);
+    max-width: 300px;
+    margin: 12px 0 0;
+    opacity: 0.92;
+  }
+
+  .timer-wrap {
+    position: relative;
+    width: 214px;
+    height: 214px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .timer-svg {
+    position: absolute;
+    inset: 0;
+    transform: rotate(-90deg);
+  }
+  .timer-track {
+    fill: none;
+    stroke: var(--selah-ring);
+    stroke-width: 1.5;
+  }
+  .timer-progress {
+    fill: none;
+    stroke: var(--selah-ring-active);
+    stroke-width: 2;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1000ms linear;
+  }
+  .timer-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+  .timer-readout {
+    font-family: var(--serif);
+    font-size: 36px;
+    letter-spacing: 0.04em;
+    color: var(--selah-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .timer-state {
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--selah-muted);
+  }
+
+  .selah-controls {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .pill-group {
+    display: inline-flex;
+    gap: 4px;
+    padding: 3px;
+    border-radius: 999px;
+    border: 1px solid rgba(237, 231, 221, 0.14);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .pill-group button {
+    border: 0;
+    background: transparent;
+    color: var(--selah-muted);
+    font-size: 12px;
+    font-family: var(--sans);
+    padding: 6px 13px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 260ms;
+  }
+  .pill-group button.active {
+    background: rgba(237, 231, 221, 0.13);
+    color: var(--selah-ink);
+  }
+
+  .facedown-note {
+    font-size: 12.5px;
+    color: var(--selah-muted);
+    font-style: italic;
+    font-family: var(--serif);
+    margin: 2px 0 4px;
+  }
+
+  .selah-done-btn {
+    width: 100%;
+    border: 1px solid rgba(237, 231, 221, 0.24);
+    background: rgba(237, 231, 221, 0.07);
+    color: var(--selah-ink);
+    border-radius: 999px;
+    padding: 14px 20px;
+    font-size: 14.5px;
+    font-family: var(--sans);
+    cursor: pointer;
+    transition: background 280ms;
+  }
+  .selah-done-btn:hover { background: rgba(237, 231, 221, 0.13); }
+
+  /* =========================================================
+     SCREEN 6: RESPOND & CARRY
+     ========================================================= */
+  .laid-down-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 13px;
+    background: var(--bg-subtle);
+    border: 1px solid var(--line);
+    margin-bottom: 16px;
+  }
+  .laid-down-strip .tag {
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .laid-down-strip .text {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-muted);
+    text-decoration: line-through;
+    text-decoration-color: var(--line-strong);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .response-card {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 15px;
+    margin-bottom: 12px;
+  }
+  .response-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 8px;
+  }
+  .response-card-head span {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .save-mini-btn {
+    border: 0;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 11.5px;
+    font-weight: 500;
+    font-family: var(--sans);
+    cursor: pointer;
+    transition: all 240ms;
+  }
+  .save-mini-btn.saved {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+  .response-input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--ink-soft);
+    font-family: var(--serif);
+    font-size: 14.5px;
+    line-height: 1.5;
+    resize: none;
+    outline: none;
+    padding: 0;
+  }
+  .response-input::placeholder { color: var(--ink-muted); font-style: italic; }
+
+  /* Pocket Word keepsake card */
+  .pocket-card {
+    background: linear-gradient(155deg, var(--bg-elevated) 0%, var(--bg-subtle) 100%);
+    border: 1px solid var(--line-strong);
+    border-radius: 18px;
+    padding: 16px 17px;
+    margin: 4px 0 16px;
+    box-shadow: var(--shadow-soft);
+  }
+  .pocket-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .pocket-orig {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--clay);
+  }
+  .pocket-line {
+    font-family: var(--serif);
+    font-size: 16.5px;
+    line-height: 1.42;
+    color: var(--ink);
+    margin: 0 0 12px;
+  }
+  .widget-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+    font-size: 12.5px;
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .switch {
+    width: 36px;
+    height: 20px;
+    border-radius: 999px;
+    background: var(--line-strong);
+    position: relative;
+    transition: background 280ms var(--ease-still);
+  }
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg-elevated);
+    transition: transform 280ms var(--ease-still);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+  }
+  .switch.on { background: var(--accent); }
+  .switch.on::after { transform: translateX(16px); }
+
+  /* Benediction Overlay */
+  .benediction {
+    position: absolute;
+    inset: 0;
+    z-index: 28;
+    background: var(--bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 40px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 750ms var(--ease-still);
+  }
+  .benediction.show { opacity: 1; pointer-events: auto; }
+  .benediction p {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 280px;
+    margin: 0 0 14px;
+  }
+  .benediction span {
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+  }
+
+  /* Subtle internal toast for Eliana room handoffs */
+  .toast {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 84px;
+    z-index: 40;
+    background: var(--ink);
+    color: var(--bg);
+    border-radius: 14px;
+    padding: 12px 15px;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(8px);
+    pointer-events: none;
+    transition: all 380ms var(--ease-still);
+    box-shadow: 0 10px 26px rgba(0,0,0,0.22);
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* Design note caption below phone */
+  .design-note {
+    max-width: 520px;
+    text-align: center;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--desk-muted);
+    min-height: 40px;
+  }
+  .design-note strong { color: var(--desk-ink); font-weight: 500; }
+
+  @media (max-width: 440px) {
+    .studio { padding: 8px; }
+    .phone-shell { padding: 0; background: none; box-shadow: none; border-radius: 0; }
+    .phone { border-radius: 0; width: 100vw; max-width: 390px; }
+    .studio-bar { border-radius: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="studio">
+  <!-- Presenter Bar (outside the 390×844 phone) -->
+  <div class="studio-bar" aria-label="Prototype Navigation">
+    <div class="studio-brand">
+      <strong>Eliana · Stillness</strong>
+      <span>390×844 Interactive Flow</span>
+    </div>
+    <div class="studio-steps" id="studioSteps">
+      <button class="studio-step-btn active" data-go="threshold">1. Threshold</button>
+      <button class="studio-step-btn" data-go="laydown">2. Lay Down</button>
+      <button class="studio-step-btn" data-go="breathe">3. Breathe</button>
+      <button class="studio-step-btn" data-go="sanctuary">4. Sanctuary</button>
+      <button class="studio-step-btn" data-go="selah">5. Selah</button>
+      <button class="studio-step-btn" data-go="carry">6. Carry</button>
+    </div>
+    <div class="theme-switch" role="group" aria-label="Time of Day">
+      <button class="active" id="btnMorning">Morning</button>
+      <button id="btnNight">Night</button>
+    </div>
+  </div>
+
+  <!-- 390×844 Phone Viewport -->
+  <div class="phone-shell">
+    <div class="phone" id="phone">
+      <div class="notch" aria-hidden="true"></div>
+      <div class="status-bar" aria-hidden="true">
+        <span id="statusTime">6:48</span>
+        <div class="status-icons">
+          <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><rect x="0" y="6.5" width="2.4" height="4.5" rx="0.8"/><rect x="4" y="4.5" width="2.4" height="6.5" rx="0.8"/><rect x="8" y="2.3" width="2.4" height="8.7" rx="0.8"/><rect x="12" y="0" width="2.4" height="11" rx="0.8"/></svg>
+          <svg width="21" height="11" viewBox="0 0 21 11" fill="none"><rect x="0.7" y="0.7" width="17.2" height="9.6" rx="2.4" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.5" width="12" height="6" rx="1" fill="currentColor"/><rect x="19" y="3.5" width="1.6" height="4" rx="0.7" fill="currentColor"/></svg>
+        </div>
+      </div>
+
+      <!-- =====================================================
+           SCREEN 1: THRESHOLD (CALM HOME FOYER)
+           ===================================================== -->
+      <section class="screen active" id="screen-threshold" aria-label="Stillness Threshold">
+        <div class="top-row">
+          <span class="wordmark">Eliana</span>
+          <button class="bible-escape" id="bibleEscapeBtn" title="Jump straight to your Bible reading">
+            <span>John 15</span>
+            <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 11L11 5M6 5h5v5"/></svg>
+          </button>
+        </div>
+
+        <div class="threshold-body">
+          <div class="motif-wrap" id="circadianMotif" aria-hidden="true">
+            <!-- Morning dawn arc SVG (swapped in Night mode) -->
+            <svg width="118" height="74" viewBox="0 0 118 74" fill="none">
+              <path d="M12 58H106" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2" stroke-linecap="round"/>
+              <path d="M29 58C29 41.4 42.4 28 59 28C75.6 28 89 41.4 89 58" stroke="#9C7152" stroke-opacity="0.52" stroke-width="1.3"/>
+              <circle cx="59" cy="48" r="14" fill="#E2BC86" fill-opacity="0.26"/>
+              <path d="M59 12V20M31 25L37 30M87 25L81 30" stroke="#9C7152" stroke-opacity="0.38" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="kept-badge" id="keptBadge"><i></i>Stillness kept today</div>
+          <p class="threshold-greeting" id="thresholdGreeting">Good morning</p>
+          <h1 class="threshold-headline" id="thresholdHeadline">Before the noise begins, take a quiet breath.</h1>
+          <p class="threshold-sub" id="thresholdSub">Set down what is clamoring for your attention, and come hear the Word.</p>
+
+          <div class="threshold-actions">
+            <button class="primary-btn" id="btnEnterStillness">Enter Stillness</button>
+            <div class="quick-paths">
+              <button id="btnRescue">90-sec Rescue</button>
+              <span class="dot" aria-hidden="true"></span>
+              <button id="btnTodaysWord">Today's Word only</button>
+            </div>
+          </div>
+        </div>
+
+        <nav class="dock" aria-label="Eliana Rooms">
+          <button class="dock-item active" data-room="Stillness">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/></svg>
+            <span>Stillness</span>
+          </button>
+          <button class="dock-item" data-room="Bible">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5V5.5Z"/><path d="M8 7h8M8 11h6"/></svg>
+            <span>Bible</span>
+          </button>
+          <button class="dock-item" data-room="Study">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 6h14M5 12h10M5 18h7"/><circle cx="17.5" cy="16.5" r="3"/><path d="m20 19 2 2"/></svg>
+            <span>Study</span>
+          </button>
+          <button class="dock-item" data-room="Journal">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4L16.5 3.5Z"/></svg>
+            <span>Journal</span>
+          </button>
+          <button class="dock-item" data-room="Prayer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v18M7 9h10"/></svg>
+            <span>Prayer</span>
+          </button>
+        </nav>
+      </section>
+
+      <!-- =====================================================
+           SCREEN 2: LAY DOWN THE NOISE
+           ===================================================== -->
+      <section class="screen" id="screen-laydown" aria-label="Lay Down the Noise">
+        <div class="top-row">
+          <button class="icon-btn" data-go="threshold">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+            <span>Back</span>
+          </button>
+          <div class="progress-dots" aria-hidden="true">
+            <span class="now"></span><span></span><span></span><span></span>
+          </div>
+          <button class="text-link" id="btnSkipToWord">Skip to Word</button>
+        </div>
+
+        <div class="lay-head">
+          <h2 id="layTitle">What is trying to rule today?</h2>
+          <p>Name the weight or the lie—then leave it at the door.</p>
+        </div>
+
+        <div class="lie-grid" id="lieGrid">
+          <!-- Rendered by JS from curated biblical pairings -->
+        </div>
+
+        <div class="door-note-wrap">
+          <input
+            type="text"
+            class="door-note"
+            id="doorNoteInput"
+            maxlength="110"
+            placeholder="Or write one honest sentence to set aside…"
+            autocomplete="off"
+          />
+          <p class="ephemeral-hint">Not saved unless you choose to keep it later.</p>
+        </div>
+
+        <div class="spacer"></div>
+        <button class="primary-btn" id="btnSetDown">Set it down</button>
+      </section>
+
+      <!-- =====================================================
+           SCREEN 3: DOWNSHIFT (BREATHE / DROP YOUR HANDS)
+           ===================================================== -->
+      <section class="screen" id="screen-breathe" aria-label="Drop Your Hands">
+        <div class="top-row">
+          <button class="icon-btn" data-go="laydown">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+            <span>Back</span>
+          </button>
+          <div class="progress-dots" aria-hidden="true">
+            <span class="done"></span><span class="now"></span><span></span><span></span>
+          </div>
+          <button class="text-link" data-go="sanctuary">To the Word</button>
+        </div>
+
+        <div class="breathe-stage">
+          <div class="dissolving-lie" id="dissolvingLie">
+            <span class="eyebrow" id="dissolveLabel">Setting down</span>
+            <p class="lie-echo" id="dissolveText">“I'm already behind”</p>
+          </div>
+
+          <button class="breath-orb-btn" id="breathOrb" type="button" aria-label="Press and hold to inhale, release to exhale">
+            <span class="orb-ring orb-outer"></span>
+            <span class="orb-ring orb-mid"></span>
+            <span class="orb-core">
+              <span class="orb-verb" id="orbVerb">Hold</span>
+              <span class="orb-sub" id="orbSub">to breathe in</span>
+            </span>
+          </button>
+
+          <p class="breath-cue" id="breathCue">Press and hold to gather what you named. Let go as you exhale.</p>
+
+          <div class="breath-meta">
+            <div class="breath-pips" aria-label="Breath progress">
+              <span class="breath-pip" id="pip1"></span>
+              <span class="breath-pip" id="pip2"></span>
+              <span class="breath-pip" id="pip3"></span>
+            </div>
+            <div class="breath-footer-row">
+              <button class="text-link" id="btnAutoBreathe">Guide 3 breaths for me</button>
+              <button class="text-link" data-go="sanctuary" style="color: var(--ink); font-weight: 500;">Continue →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SCREEN 4: SANCTUARY (THE WORD + HEBREW/GREEK TAP)
+           ===================================================== -->
+      <section class="screen" id="screen-sanctuary" aria-label="The Sanctuary">
+        <div class="top-row">
+          <button class="icon-btn" data-go="breathe">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+            <span>Back</span>
+          </button>
+          <div class="progress-dots" aria-hidden="true">
+            <span class="done"></span><span class="done"></span><span class="now"></span><span></span>
+          </div>
+          <button class="text-link" id="btnSwitchDaily">Today's Word</button>
+        </div>
+
+        <div class="sanctuary-body">
+          <div class="truth-banner">
+            <span class="eyebrow" id="sanctuaryEyebrow">Over the lie · “I'm already behind”</span>
+            <p class="truth-whisper" id="sanctuaryWhisper">You do not hold the world together. He does.</p>
+          </div>
+
+          <p class="scripture-passage" id="scripturePassage">
+            <!-- Dynamically populated with clickable Hebrew/Greek anchor word -->
+          </p>
+
+          <div class="scripture-ref-row">
+            <span class="scripture-ref" id="scriptureRef">Psalm 46:10</span>
+            <button class="word-hint-pill" id="openLexBtn" type="button">
+              <span class="orig-chip" id="lexPillOrig">רָפָה</span>
+              <span>Hold this word</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="sanctuary-actions">
+          <button class="primary-btn" data-go="selah">Stay in Silence (Selah)</button>
+          <div class="eliana-doors">
+            <button class="door-btn" id="doorPray">Pray</button>
+            <button class="door-btn" id="doorJournal">Journal</button>
+            <button class="door-btn" id="doorChapter">Full chapter</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SCREEN 5: SELAH (UNSCRIPTED SILENCE)
+           ===================================================== -->
+      <section class="screen screen-selah" id="screen-selah" aria-label="Selah Silence">
+        <div class="top-row">
+          <button class="icon-btn" data-go="sanctuary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+            <span>Word</span>
+          </button>
+          <span class="eyebrow" style="color: var(--selah-muted);">Selah</span>
+          <button class="text-link" data-go="carry">Done</button>
+        </div>
+
+        <div class="selah-stage">
+          <p class="selah-anchor" id="selahAnchor">“Be still, and know that I am God.”</p>
+
+          <div class="timer-wrap" id="timerWrap" role="button" tabindex="0" aria-label="Start or pause silence timer">
+            <svg class="timer-svg" width="214" height="214" viewBox="0 0 214 214">
+              <circle class="timer-track" cx="107" cy="107" r="98"/>
+              <circle class="timer-progress" id="timerCircle" cx="107" cy="107" r="98" stroke-dasharray="615.75" stroke-dashoffset="0"/>
+            </svg>
+            <div class="timer-center">
+              <span class="timer-readout" id="timerReadout">3:00</span>
+              <span class="timer-state" id="timerState">Tap to begin</span>
+            </div>
+          </div>
+
+          <div class="selah-controls">
+            <div class="pill-group" role="group" aria-label="Silence Duration">
+              <button data-dur="60">1 min</button>
+              <button class="active" data-dur="180">3 min</button>
+              <button data-dur="300">5 min</button>
+            </div>
+            <div class="pill-group" role="group" aria-label="Soundscape">
+              <button class="active" data-sound="silence">Pure silence</button>
+              <button data-sound="rain">Soft rain</button>
+            </div>
+            <p class="facedown-note">Rest your phone face down if you like. A soft chime ends the silence.</p>
+            <button class="selah-done-btn" data-go="carry">Respond &amp; carry →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================
+           SCREEN 6: RESPOND & CARRY
+           ===================================================== -->
+      <section class="screen" id="screen-carry" aria-label="Respond and Carry">
+        <div class="top-row">
+          <button class="icon-btn" data-go="sanctuary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>
+            <span>Word</span>
+          </button>
+          <div class="progress-dots" aria-hidden="true">
+            <span class="done"></span><span class="done"></span><span class="done"></span><span class="now"></span>
+          </div>
+          <span class="eyebrow">Carry</span>
+        </div>
+
+        <div class="laid-down-strip" id="laidDownStrip">
+          <span class="tag">Laid down</span>
+          <span class="text" id="laidDownSummary">“I'm already behind”</span>
+        </div>
+
+        <div class="response-card">
+          <div class="response-card-head">
+            <span>Turn into prayer</span>
+            <button class="save-mini-btn" id="savePrayerBtn">Save to Prayer</button>
+          </div>
+          <textarea class="response-input" id="prayerInput" rows="2"></textarea>
+        </div>
+
+        <div class="response-card">
+          <div class="response-card-head">
+            <span>Keep a line in your journal</span>
+            <button class="save-mini-btn" id="saveJournalBtn">Save to Journal</button>
+          </div>
+          <textarea class="response-input" id="journalInput" rows="2" placeholder="One phrase or thought you want to remember…"></textarea>
+        </div>
+
+        <div class="pocket-card">
+          <div class="pocket-top">
+            <span class="eyebrow">Pocket Word for Today</span>
+            <span class="pocket-orig" id="pocketOrig">רָפָה</span>
+          </div>
+          <p class="pocket-line" id="pocketLine">Let your hands drop. He is already God.</p>
+          <div class="widget-toggle-row" id="widgetToggleRow" role="switch" aria-checked="true" tabindex="0">
+            <span>Pin to lock screen &amp; widget today</span>
+            <span class="switch on" id="widgetSwitch"></span>
+          </div>
+        </div>
+
+        <div class="spacer"></div>
+        <button class="primary-btn" id="btnGoInPeace">Go in peace</button>
+      </section>
+
+      <!-- Contemplative Lexicon Bottom Sheet -->
+      <div class="sheet-scrim" id="sheetScrim"></div>
+      <div class="lex-sheet" id="lexSheet" role="dialog" aria-modal="true" aria-label="Original Word Reflection">
+        <div class="sheet-handle"></div>
+        <div class="lex-top">
+          <span class="lex-original" id="lexOrig">רָפָה</span>
+          <span class="lex-lang" id="lexLang">Hebrew · Psalm 46:10</span>
+        </div>
+        <p class="lex-translit" id="lexTranslit">raphah</p>
+        <div class="lex-root-box" id="lexRoot">
+          <strong>Literal sense:</strong> to sink down, slacken, let your hands drop.
+        </div>
+        <p class="lex-reflection" id="lexReflection">
+          This is not a command to sit stiffly and force your mind blank. It is the posture of unclenching your fists—stopping the frantic effort to secure your own life, because God is already God.
+        </p>
+        <div class="lex-sheet-actions">
+          <button class="study-bridge-btn" id="btnStudyBridge">Open full word study →</button>
+          <button class="text-link" id="btnCloseSheet" style="color: var(--ink); font-weight: 500;">Return</button>
+        </div>
+      </div>
+
+      <!-- Benediction Overlay -->
+      <div class="benediction" id="benediction">
+        <p id="benedictionText">The Lord bless you and keep you;<br/>the Lord make his face shine upon you and be gracious to you;<br/>the Lord lift up his countenance upon you and give you peace.</p>
+        <span>Numbers 6:24–26</span>
+      </div>
+
+      <!-- Quiet Toast for Eliana Handoffs -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <div class="home-bar" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <!-- Design Note Caption (outside the phone) -->
+  <p class="design-note" id="designNote">
+    <strong>1. Threshold:</strong> Stillness as a quiet foyer, not a locked gate. Zero streaks, zero feed, and a 1-tap escape to John 15 or any room in Eliana.
+  </p>
+</div>
+
+<script>
+(() => {
+  /* ===========================================================
+     CURATED BIBLICAL LIE → TRUTH & HEBREW/GREEK LIBRARY
+     =========================================================== */
+  const PASSAGES = {
+    behind: {
+      id: 'behind',
+      lie: "I'm already behind",
+      tag: 'Hurry & pressure',
+      exhaleCue: 'Let go of the rush.',
+      whisper: 'You do not hold the world together. He does.',
+      before: '“',
+      anchor: 'Be still',
+      after: ', and know that I am God. I will be exalted among the nations, I will be exalted in the earth.”',
+      ref: 'Psalm 46:10',
+      selahLine: '“Be still, and know that I am God.”',
+      orig: 'רָפָה',
+      dir: 'rtl',
+      lang: 'Hebrew · Psalm 46:10',
+      translit: 'raphah',
+      root: 'to sink down, slacken, let your hands drop.',
+      reflection: 'This is not a command to sit stiffly and force your mind blank. It is the posture of unclenching your fists—stopping the frantic effort to secure your own day, because God is already God.',
+      prayerStarter: 'Lord, I unclench my hands from trying to outrun today. Be God over what is unfinished.',
+      pocket: 'Let your hands drop. He is already God.'
+    },
+    control: {
+      id: 'control',
+      lie: 'It all depends on me',
+      tag: 'Heavy burden & self-reliance',
+      exhaleCue: 'Set the weight down.',
+      whisper: 'You were made to be carried, not to carry everything.',
+      before: '“Come to me, all who labor and are heavy laden, and I will give you ',
+      anchor: 'rest',
+      after: '. Take my yoke upon you, and learn from me, for I am gentle and lowly in heart.”',
+      ref: 'Matthew 11:28–29',
+      selahLine: '“Come to me… and I will give you rest.”',
+      orig: 'ἀναπαύω',
+      dir: 'ltr',
+      lang: 'Greek · Matthew 11:28',
+      translit: 'anapauō',
+      root: 'to cause to cease from labor, to refresh and restore.',
+      reflection: 'Jesus does not hand you a lighter checklist; he offers himself as the place where striving ends. Rest here is not laziness—it is being restored by a gentle Master.',
+      prayerStarter: 'Jesus, I have been acting as if everything rests on my shoulders. Teach me your quiet yoke today.',
+      pocket: 'Cease from striving. His yoke is gentle.'
+    },
+    dread: {
+      id: 'dread',
+      lie: 'Something is going to go wrong',
+      tag: 'Dread & racing mind',
+      exhaleCue: 'Return to this exact minute.',
+      whisper: 'He is already in the tomorrow you are afraid of.',
+      before: '“Do not be ',
+      anchor: 'anxious',
+      after: ' about anything, but in everything by prayer and supplication with thanksgiving let your requests be made known to God. And the peace of God will guard your hearts and your minds.”',
+      ref: 'Philippians 4:6–7',
+      selahLine: '“The peace of God will guard your heart and mind.”',
+      orig: 'μεριμνάω',
+      dir: 'ltr',
+      lang: 'Greek · Philippians 4:6',
+      translit: 'merimnaō',
+      root: 'to be pulled in different directions, divided in mind.',
+      reflection: 'Anxiety tears your heart between the present moment and ten imagined futures. God’s peace is described as a sentry standing watch at the door of a divided mind.',
+      prayerStarter: 'Father, gather my scattered thoughts back into this room. Stand guard over what I cannot foresee.',
+      pocket: 'Undivided in mind. Guarded by his peace.'
+    },
+    shame: {
+      id: 'shame',
+      lie: "I'm not enough",
+      tag: 'Shame & inner verdict',
+      exhaleCue: 'Silence the accusing voice.',
+      whisper: 'The verdict over you has already been spoken in mercy.',
+      before: '“There is therefore now no ',
+      anchor: 'condemnation',
+      after: ' for those who are in Christ Jesus.”',
+      ref: 'Romans 8:1',
+      selahLine: '“There is now no condemnation in Christ Jesus.”',
+      orig: 'κατάκριμα',
+      dir: 'ltr',
+      lang: 'Greek · Romans 8:1',
+      translit: 'katakrima',
+      root: 'a final adverse verdict, a sentence passed down.',
+      reflection: 'Not reduced condemnation. Not delayed condemnation. None. The voice telling you that God is quietly disappointed in you is not the voice of the Shepherd.',
+      prayerStarter: 'Lord, quiet the courtroom in my own head. Let your verdict in Christ speak louder than my shame.',
+      pocket: 'No adverse verdict remains over you.'
+    },
+    anger: {
+      id: 'anger',
+      lie: "I'm carrying anger",
+      tag: 'Friction & resentment',
+      exhaleCue: 'Unclench your jaw and hands.',
+      whisper: 'You can be honest with God without letting heat rule you.',
+      before: '“Be angry, and do not sin; ponder in your own hearts on your beds, and ',
+      anchor: 'be silent',
+      after: '.”',
+      ref: 'Psalm 4:4',
+      selahLine: '“Ponder in your heart, and be silent before him.”',
+      orig: 'דָּמַם',
+      dir: 'rtl',
+      lang: 'Hebrew · Psalm 4:4',
+      translit: 'damam',
+      root: 'to grow still, hush, wait in quiet trust.',
+      reflection: 'Scripture does not tell you to pretend you are not wounded. It invites you to bring the heat into God’s presence before it turns into a weapon—and let quietness cool what pride wants to say.',
+      prayerStarter: 'Lord, you see what provoked this anger in me. Hold my tongue and guard my heart before I respond.',
+      pocket: 'Bring the heat to God; let silence keep you.'
+    },
+    far: {
+      id: 'far',
+      lie: 'I feel far from God',
+      tag: 'Dryness & lament',
+      exhaleCue: 'You do not have to feel serene to be held.',
+      whisper: 'Your numbness does not move him an inch away.',
+      before: '“Where shall I go from your Spirit? … even there your hand shall lead me, and your right hand shall ',
+      anchor: 'hold',
+      after: ' me.”',
+      ref: 'Psalm 139:7, 10',
+      selahLine: '“Even here, your right hand holds me.”',
+      orig: 'אָחַז',
+      dir: 'rtl',
+      lang: 'Hebrew · Psalm 139:10',
+      translit: 'achaz',
+      root: 'to grasp firmly, seize and not let go.',
+      reflection: 'Notice who is doing the holding. On dry days, faith is not summoning warm feelings—it is admitting you feel empty and letting God’s grip be stronger than yours.',
+      prayerStarter: 'God, I feel quiet and far off today. I am not pretending otherwise—thank you that your hand still holds me.',
+      pocket: 'Even in the dry place, his hand holds firm.'
+    },
+    daily: {
+      id: 'daily',
+      lie: '',
+      tag: "Today's Word",
+      exhaleCue: 'Settle into quiet waters.',
+      whisper: 'Eliana · Today’s Word for Stillness',
+      before: '“He makes me lie down in green pastures. He leads me beside ',
+      anchor: 'still waters',
+      after: '. He restores my soul.”',
+      ref: 'Psalm 23:2–3',
+      selahLine: '“He leads me beside still waters. He restores my soul.”',
+      orig: 'מְנוּחוֹת',
+      dir: 'rtl',
+      lang: 'Hebrew · Psalm 23:2',
+      translit: 'menuchot',
+      root: 'resting places, waters of quietness and settling.',
+      reflection: 'Literally “waters of resting places”—not rushing rapids that sweep you along, but quiet pools where a tired creature can finally drink without fear.',
+      prayerStarter: 'Shepherd, lead me away from hurried water today. Restore my soul at your own pace.',
+      pocket: 'Waters of resting places. He restores your soul.'
+    }
+  };
+
+  const DESIGN_NOTES = {
+    threshold: '<strong>1. Threshold:</strong> Stillness as a quiet foyer, not a locked gate. Zero streaks, zero feed, and a 1-tap escape to John 15 or any room in Eliana.',
+    laydown: '<strong>2. Lay Down:</strong> Real inner-monologue lies—not church clichés—plus an ephemeral door-note so users can be honest without performing for an archive.',
+    breathe: '<strong>3. Downshift:</strong> A 30-second physical exhale before Scripture asks anything of the brain. Hold the ring (or tap Guide) and watch the named lie dissolve.',
+    sanctuary: '<strong>4. Sanctuary:</strong> Curated Scripture answers the specific lie. Tap the underlined word to feel Eliana’s unfair advantage—contemplative Hebrew & Greek.',
+    selah: '<strong>5. Selah:</strong> Unscripted silence. Chrome disappears, screen dims, pure silence is the default, and the user is invited to rest the phone face down.',
+    carry: '<strong>6. Respond & Carry:</strong> Optional 1-line Prayer & Journal handoffs into Eliana’s rooms, plus a Pocket Word widget so peace travels past the lock screen.'
+  };
+
+  /* ===========================================================
+     STATE
+     =========================================================== */
+  let currentScreen = 'threshold';
+  let selectedId = 'behind';
+  let customNote = '';
+  let isDailyMode = false;
+  let isNight = false;
+  let stillnessKept = false;
+
+  // Breath state
+  let breathCount = 0;
+  let holding = false;
+  let holdTimer = null;
+  let autoBreathing = false;
+  let autoTimers = [];
+
+  // Selah timer state
+  let selahDuration = 180;
+  let selahRemaining = 180;
+  let selahRunning = false;
+  let selahInterval = null;
+  let selahSound = 'silence';
+
+  // Web Audio (zero external files)
+  let audioCtx = null;
+  let rainNode = null;
+  let rainGain = null;
+
+  /* ===========================================================
+     ELEMENTS
+     =========================================================== */
+  const phone = document.getElementById('phone');
+  const designNote = document.getElementById('designNote');
+  const studioBtns = document.querySelectorAll('.studio-step-btn');
+  const screens = {
+    threshold: document.getElementById('screen-threshold'),
+    laydown: document.getElementById('screen-laydown'),
+    breathe: document.getElementById('screen-breathe'),
+    sanctuary: document.getElementById('screen-sanctuary'),
+    selah: document.getElementById('screen-selah'),
+    carry: document.getElementById('screen-carry')
+  };
+
+  const lieGrid = document.getElementById('lieGrid');
+  const doorNoteInput = document.getElementById('doorNoteInput');
+  const btnSetDown = document.getElementById('btnSetDown');
+
+  const dissolvingLie = document.getElementById('dissolvingLie');
+  const dissolveLabel = document.getElementById('dissolveLabel');
+  const dissolveText = document.getElementById('dissolveText');
+  const breathOrb = document.getElementById('breathOrb');
+  const orbVerb = document.getElementById('orbVerb');
+  const orbSub = document.getElementById('orbSub');
+  const breathCue = document.getElementById('breathCue');
+  const pips = [document.getElementById('pip1'), document.getElementById('pip2'), document.getElementById('pip3')];
+  const btnAutoBreathe = document.getElementById('btnAutoBreathe');
+
+  const sanctuaryEyebrow = document.getElementById('sanctuaryEyebrow');
+  const sanctuaryWhisper = document.getElementById('sanctuaryWhisper');
+  const scripturePassage = document.getElementById('scripturePassage');
+  const scriptureRef = document.getElementById('scriptureRef');
+  const lexPillOrig = document.getElementById('lexPillOrig');
+  const openLexBtn = document.getElementById('openLexBtn');
+
+  const sheetScrim = document.getElementById('sheetScrim');
+  const lexSheet = document.getElementById('lexSheet');
+  const lexOrig = document.getElementById('lexOrig');
+  const lexLang = document.getElementById('lexLang');
+  const lexTranslit = document.getElementById('lexTranslit');
+  const lexRoot = document.getElementById('lexRoot');
+  const lexReflection = document.getElementById('lexReflection');
+
+  const selahAnchor = document.getElementById('selahAnchor');
+  const timerWrap = document.getElementById('timerWrap');
+  const timerReadout = document.getElementById('timerReadout');
+  const timerState = document.getElementById('timerState');
+  const timerCircle = document.getElementById('timerCircle');
+
+  const laidDownStrip = document.getElementById('laidDownStrip');
+  const laidDownSummary = document.getElementById('laidDownSummary');
+  const prayerInput = document.getElementById('prayerInput');
+  const journalInput = document.getElementById('journalInput');
+  const savePrayerBtn = document.getElementById('savePrayerBtn');
+  const saveJournalBtn = document.getElementById('saveJournalBtn');
+  const pocketOrig = document.getElementById('pocketOrig');
+  const pocketLine = document.getElementById('pocketLine');
+  const widgetToggleRow = document.getElementById('widgetToggleRow');
+  const widgetSwitch = document.getElementById('widgetSwitch');
+
+  const benediction = document.getElementById('benediction');
+  const keptBadge = document.getElementById('keptBadge');
+  const toastEl = document.getElementById('toast');
+
+  /* ===========================================================
+     AUDIO HELPERS (SOFT CHIME & OPTIONAL RAIN, ZERO ASSETS)
+     =========================================================== */
+  function ensureAudio() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (_) { return null; }
+  }
+
+  function playChime() {
+    const ctx = ensureAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [329.63, 493.88].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(idx === 0 ? 0.045 : 0.018, now + 0.08);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.8);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 2.9);
+    });
+  }
+
+  function startRain() {
+    const ctx = ensureAudio();
+    if (!ctx || rainNode) return;
+    const bufferSize = ctx.sampleRate * 2;
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let lastOut = 0;
+    for (let i = 0; i < bufferSize; i++) {
+      const white = Math.random() * 2 - 1;
+      data[i] = (lastOut + 0.02 * white) / 1.02;
+      lastOut = data[i];
+      data[i] *= 2.4;
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    noise.loop = true;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 680;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.032, ctx.currentTime + 1.2);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start();
+    rainNode = noise;
+    rainGain = gain;
+  }
+
+  function stopRain() {
+    if (!rainNode || !audioCtx) return;
+    try {
+      rainGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.5);
+      const old = rainNode;
+      setTimeout(() => { try { old.stop(); } catch (_) {} }, 550);
+    } catch (_) {}
+    rainNode = null;
+    rainGain = null;
+  }
+
+  /* ===========================================================
+     TOAST
+     =========================================================== */
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2600);
+  }
+
+  /* ===========================================================
+     ACTIVE PASSAGE & RENDERERS
+     =========================================================== */
+  function getActivePassage() {
+    return isDailyMode ? PASSAGES.daily : (PASSAGES[selectedId] || PASSAGES.behind);
+  }
+
+  function renderLieList() {
+    const order = ['behind', 'control', 'dread', 'shame', 'anger', 'far'];
+    lieGrid.innerHTML = order.map(key => {
+      const item = PASSAGES[key];
+      const sel = !isDailyMode && selectedId === key;
+      return `
+        <button class="lie-card ${sel ? 'selected' : ''}" data-lie="${key}" type="button">
+          <span>
+            <span class="lie-quote">“${item.lie}”</span>
+            <span class="lie-tag">${item.tag}</span>
+          </span>
+          <span class="lie-check" aria-hidden="true">
+            ${sel ? '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3.5 8.5L6.5 11.5L12.5 5"/></svg>' : ''}
+          </span>
+        </button>
+      `;
+    }).join('');
+
+    lieGrid.querySelectorAll('.lie-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        isDailyMode = false;
+        selectedId = btn.dataset.lie;
+        renderLieList();
+        syncPassageContent();
+      });
+    });
+  }
+
+  function syncPassageContent() {
+    const p = getActivePassage();
+    const noteText = customNote.trim();
+
+    // Screen 3 (Downshift)
+    if (noteText) {
+      dissolveLabel.textContent = 'Setting down at the door';
+      dissolveText.textContent = `“${noteText}”`;
+    } else if (!isDailyMode && p.lie) {
+      dissolveLabel.textContent = 'Setting down';
+      dissolveText.textContent = `“${p.lie}”`;
+    } else {
+      dissolveLabel.textContent = 'Arriving quietly';
+      dissolveText.textContent = 'Drop your shoulders. Drop your hands.';
+    }
+
+    // Screen 4 (Sanctuary)
+    document.getElementById('btnSwitchDaily').textContent = isDailyMode ? 'Back to my word' : "Today's Word";
+    if (isDailyMode) {
+      sanctuaryEyebrow.textContent = 'Today’s Word';
+    } else if (noteText) {
+      sanctuaryEyebrow.textContent = 'For what you laid down';
+    } else {
+      sanctuaryEyebrow.textContent = `Over the lie · “${p.lie}”`;
+    }
+    sanctuaryWhisper.textContent = p.whisper;
+
+    scripturePassage.innerHTML = `${p.before}<button type="button" class="lex-trigger" id="inlineLexBtn">${p.anchor}</button>${p.after}`;
+    document.getElementById('inlineLexBtn').addEventListener('click', openLexSheet);
+
+    scriptureRef.textContent = p.ref;
+    lexPillOrig.textContent = p.orig;
+    lexPillOrig.setAttribute('dir', p.dir);
+
+    // Lexicon Bottom Sheet
+    lexOrig.textContent = p.orig;
+    lexOrig.setAttribute('dir', p.dir);
+    lexLang.textContent = p.lang;
+    lexTranslit.textContent = p.translit;
+    lexRoot.innerHTML = `<strong>Literal sense:</strong> ${p.root}`;
+    lexReflection.textContent = p.reflection;
+
+    // Screen 5 (Selah)
+    selahAnchor.textContent = p.selahLine;
+
+    // Screen 6 (Carry)
+    const laidLabel = noteText ? noteText : (p.lie ? `“${p.lie}”` : 'The hurry of the day');
+    laidDownSummary.textContent = laidLabel;
+    laidDownStrip.style.display = 'flex';
+
+    prayerInput.value = p.prayerStarter;
+    pocketOrig.textContent = p.orig;
+    pocketOrig.setAttribute('dir', p.dir);
+    pocketLine.textContent = p.pocket;
+
+    // Reset save button labels on passage change
+    savePrayerBtn.textContent = 'Save to Prayer';
+    savePrayerBtn.classList.remove('saved');
+    saveJournalBtn.textContent = 'Save to Journal';
+    saveJournalBtn.classList.remove('saved');
+  }
+
+  /* ===========================================================
+     NAVIGATION
+     =========================================================== */
+  function go(name) {
+    if (!screens[name]) return;
+    closeLexSheet();
+    stopAutoBreath();
+    if (currentScreen === 'selah' && name !== 'selah') {
+      pauseSelah();
+      stopRain();
+    }
+
+    currentScreen = name;
+    Object.keys(screens).forEach(k => {
+      screens[k].classList.toggle('active', k === name);
+    });
+
+    phone.classList.toggle('in-selah', name === 'selah');
+    studioBtns.forEach(b => b.classList.toggle('active', b.dataset.go === name));
+    designNote.innerHTML = DESIGN_NOTES[name] || '';
+
+    if (name === 'breathe') resetBreathState();
+    if (name === 'sanctuary') syncPassageContent();
+    if (name === 'selah') {
+      syncPassageContent();
+      updateTimerDisplay();
+    }
+    if (name === 'carry') syncPassageContent();
+  }
+
+  document.querySelectorAll('[data-go]').forEach(el => {
+    el.addEventListener('click', () => go(el.dataset.go));
+  });
+
+  /* ===========================================================
+     CIRCADIAN THEME (MORNING / NIGHT)
+     =========================================================== */
+  const btnMorning = document.getElementById('btnMorning');
+  const btnNight = document.getElementById('btnNight');
+  const statusTime = document.getElementById('statusTime');
+  const circadianMotif = document.getElementById('circadianMotif');
+  const thresholdGreeting = document.getElementById('thresholdGreeting');
+  const thresholdHeadline = document.getElementById('thresholdHeadline');
+  const thresholdSub = document.getElementById('thresholdSub');
+  const layTitle = document.getElementById('layTitle');
+
+  function setNightMode(night) {
+    isNight = night;
+    document.body.classList.toggle('night', night);
+    btnMorning.classList.toggle('active', !night);
+    btnNight.classList.toggle('active', night);
+
+    if (night) {
+      statusTime.textContent = '11:24';
+      thresholdGreeting.textContent = 'Close the day';
+      thresholdHeadline.textContent = 'Nothing left to solve tonight. Come rest.';
+      thresholdSub.textContent = 'Hand back what went undone, quiet the racing thoughts, and sleep in peace.';
+      layTitle.textContent = 'What is still noisy tonight?';
+      circadianMotif.innerHTML = `
+        <svg width="118" height="74" viewBox="0 0 118 74" fill="none">
+          <path d="M16 60H102" stroke="currentColor" stroke-opacity="0.16" stroke-width="1.1" stroke-linecap="round"/>
+          <path d="M65 18A17 17 0 1 0 77 45A13.5 13.5 0 1 1 65 18Z" fill="#CFA17A" fill-opacity="0.30" stroke="#CFA17A" stroke-opacity="0.68" stroke-width="1.2"/>
+          <circle cx="38" cy="24" r="1.4" fill="#ECE6DC" fill-opacity="0.45"/>
+          <circle cx="84" cy="20" r="1.1" fill="#ECE6DC" fill-opacity="0.35"/>
+          <circle cx="90" cy="36" r="1.3" fill="#ECE6DC" fill-opacity="0.28"/>
+        </svg>
+      `;
+    } else {
+      statusTime.textContent = '6:48';
+      thresholdGreeting.textContent = 'Good morning';
+      thresholdHeadline.textContent = 'Before the noise begins, take a quiet breath.';
+      thresholdSub.textContent = 'Set down what is clamoring for your attention, and come hear the Word.';
+      layTitle.textContent = 'What is trying to rule today?';
+      circadianMotif.innerHTML = `
+        <svg width="118" height="74" viewBox="0 0 118 74" fill="none">
+          <path d="M12 58H106" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.2" stroke-linecap="round"/>
+          <path d="M29 58C29 41.4 42.4 28 59 28C75.6 28 89 41.4 89 58" stroke="#9C7152" stroke-opacity="0.52" stroke-width="1.3"/>
+          <circle cx="59" cy="48" r="14" fill="#E2BC86" fill-opacity="0.26"/>
+          <path d="M59 12V20M31 25L37 30M87 25L81 30" stroke="#9C7152" stroke-opacity="0.38" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+  }
+
+  btnMorning.addEventListener('click', () => setNightMode(false));
+  btnNight.addEventListener('click', () => setNightMode(true));
+
+  /* ===========================================================
+     SCREEN 1 & 2 ACTIONS
+     =========================================================== */
+  document.getElementById('btnEnterStillness').addEventListener('click', () => {
+    isDailyMode = false;
+    go('laydown');
+  });
+
+  document.getElementById('btnRescue').addEventListener('click', () => {
+    isDailyMode = false;
+    selectedId = 'dread';
+    customNote = '';
+    doorNoteInput.value = '';
+    renderLieList();
+    syncPassageContent();
+    go('breathe');
+    startAutoBreath();
+  });
+
+  document.getElementById('btnTodaysWord').addEventListener('click', () => {
+    isDailyMode = true;
+    customNote = '';
+    syncPassageContent();
+    go('sanctuary');
+  });
+
+  document.getElementById('bibleEscapeBtn').addEventListener('click', () => {
+    showToast('Opens Eliana Bible Reader directly at John 15 — never locked behind Stillness.');
+  });
+
+  document.querySelectorAll('.dock-item').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const room = btn.dataset.room;
+      if (room === 'Stillness') return;
+      showToast(`Opens Eliana’s ${room} room directly from the calm Threshold.`);
+    });
+  });
+
+  doorNoteInput.addEventListener('input', () => {
+    customNote = doorNoteInput.value;
+    btnSetDown.textContent = customNote.trim() ? 'Set it down' : 'Set it down';
+  });
+
+  btnSetDown.addEventListener('click', () => {
+    customNote = doorNoteInput.value;
+    syncPassageContent();
+    go('breathe');
+  });
+
+  document.getElementById('btnSkipToWord').addEventListener('click', () => {
+    isDailyMode = true;
+    syncPassageContent();
+    go('sanctuary');
+  });
+
+  /* ===========================================================
+     SCREEN 3: INTERACTIVE HOLD-TO-BREATHE + GUIDED MODE
+     =========================================================== */
+  function resetBreathState() {
+    breathCount = 0;
+    holding = false;
+    stopAutoBreath();
+    breathOrb.classList.remove('inhaling', 'exhaling');
+    dissolvingLie.classList.remove('fade-1', 'fade-2', 'fade-3');
+    pips.forEach(p => p.classList.remove('filled'));
+    orbVerb.textContent = 'Hold';
+    orbSub.textContent = 'to breathe in';
+    breathCue.textContent = 'Press and hold to gather what you named. Let go as you exhale.';
+    btnAutoBreathe.textContent = 'Guide 3 breaths for me';
+  }
+
+  function completeOneBreath() {
+    breathCount = Math.min(3, breathCount + 1);
+    pips.forEach((p, idx) => p.classList.toggle('filled', idx < breathCount));
+    dissolvingLie.classList.remove('fade-1', 'fade-2', 'fade-3');
+    dissolvingLie.classList.add(`fade-${breathCount}`);
+
+    if (breathCount >= 3) {
+      playChime();
+      orbVerb.textContent = 'Quiet';
+      orbSub.textContent = 'hands open';
+      breathCue.textContent = 'Your hands are open. Ready to hear the Word.';
+      setTimeout(() => {
+        if (currentScreen === 'breathe') go('sanctuary');
+      }, 1600);
+    }
+  }
+
+  function startHold(e) {
+    if (autoBreathing || breathCount >= 3) return;
+    if (e) e.preventDefault();
+    holding = true;
+    breathOrb.classList.remove('exhaling');
+    breathOrb.classList.add('inhaling');
+    orbVerb.textContent = 'Inhale';
+    orbSub.textContent = 'slowly…';
+    breathCue.textContent = 'Breathe in slowly. You are already held.';
+  }
+
+  function endHold(e) {
+    if (!holding || autoBreathing) return;
+    if (e) e.preventDefault();
+    holding = false;
+    const p = getActivePassage();
+    breathOrb.classList.remove('inhaling');
+    breathOrb.classList.add('exhaling');
+    orbVerb.textContent = 'Exhale';
+    orbSub.textContent = 'drop your hands';
+    breathCue.textContent = p.exhaleCue;
+
+    clearTimeout(holdTimer);
+    holdTimer = setTimeout(() => {
+      completeOneBreath();
+      if (breathCount < 3) {
+        orbVerb.textContent = 'Hold';
+        orbSub.textContent = `breath ${breathCount + 1} of 3`;
+      }
+    }, 1500);
+  }
+
+  breathOrb.addEventListener('mousedown', startHold);
+  window.addEventListener('mouseup', endHold);
+  breathOrb.addEventListener('touchstart', startHold, { passive: false });
+  window.addEventListener('touchend', endHold);
+
+  function stopAutoBreath() {
+    autoBreathing = false;
+    autoTimers.forEach(t => clearTimeout(t));
+    autoTimers = [];
+  }
+
+  function startAutoBreath() {
+    if (autoBreathing) {
+      stopAutoBreath();
+      resetBreathState();
+      return;
+    }
+    resetBreathState();
+    autoBreathing = true;
+    btnAutoBreathe.textContent = 'Pause guided breath';
+    const p = getActivePassage();
+
+    const runCycle = (step) => {
+      if (!autoBreathing || currentScreen !== 'breathe') return;
+      breathOrb.classList.remove('exhaling');
+      breathOrb.classList.add('inhaling');
+      orbVerb.textContent = 'Breathe in';
+      orbSub.textContent = `${step + 1} of 3`;
+      breathCue.textContent = step === 0 ? 'Breathe in slowly. You are already held.' : 'Breathe in… unhurried.';
+
+      autoTimers.push(setTimeout(() => {
+        if (!autoBreathing) return;
+        breathOrb.classList.remove('inhaling');
+        breathOrb.classList.add('exhaling');
+        orbVerb.textContent = 'Let go';
+        orbSub.textContent = 'exhale slowly';
+        breathCue.textContent = p.exhaleCue;
+
+        autoTimers.push(setTimeout(() => {
+          if (!autoBreathing) return;
+          completeOneBreath();
+          if (step < 2) {
+            runCycle(step + 1);
+          } else {
+            autoBreathing = false;
+          }
+        }, 3200));
+      }, 3200));
+    };
+
+    runCycle(0);
+  }
+
+  btnAutoBreathe.addEventListener('click', startAutoBreath);
+
+  /* ===========================================================
+     SCREEN 4: LEXICON SHEET & HANDOFFS
+     =========================================================== */
+  function openLexSheet() {
+    sheetScrim.classList.add('open');
+    lexSheet.classList.add('open');
+  }
+  function closeLexSheet() {
+    sheetScrim.classList.remove('open');
+    lexSheet.classList.remove('open');
+  }
+
+  openLexBtn.addEventListener('click', openLexSheet);
+  sheetScrim.addEventListener('click', closeLexSheet);
+  document.getElementById('btnCloseSheet').addEventListener('click', closeLexSheet);
+
+  document.getElementById('btnStudyBridge').addEventListener('click', () => {
+    const p = getActivePassage();
+    closeLexSheet();
+    showToast(`Opens Eliana Study Mode directly on ${p.translit} (${p.orig}) in ${p.ref}.`);
+  });
+
+  document.getElementById('btnSwitchDaily').addEventListener('click', () => {
+    isDailyMode = !isDailyMode;
+    document.getElementById('btnSwitchDaily').textContent = isDailyMode ? 'Back to my word' : "Today's Word";
+    syncPassageContent();
+  });
+
+  document.getElementById('doorPray').addEventListener('click', () => {
+    go('carry');
+    setTimeout(() => prayerInput.focus(), 420);
+  });
+  document.getElementById('doorJournal').addEventListener('click', () => {
+    go('carry');
+    setTimeout(() => journalInput.focus(), 420);
+  });
+  document.getElementById('doorChapter').addEventListener('click', () => {
+    const p = getActivePassage();
+    showToast(`Opens ${p.ref} in full context inside Eliana’s Bible Reader.`);
+  });
+
+  /* ===========================================================
+     SCREEN 5: SELAH SILENCE TIMER
+     =========================================================== */
+  const CIRCUMFERENCE = 2 * Math.PI * 98; // 615.75
+
+  function updateTimerDisplay() {
+    const m = Math.floor(selahRemaining / 60);
+    const s = selahRemaining % 60;
+    timerReadout.textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
+    const frac = (selahDuration - selahRemaining) / selahDuration;
+    timerCircle.style.strokeDasharray = CIRCUMFERENCE;
+    timerCircle.style.strokeDashoffset = CIRCUMFERENCE * (1 - frac);
+  }
+
+  function startSelah() {
+    if (selahRemaining <= 0) selahRemaining = selahDuration;
+    selahRunning = true;
+    timerState.textContent = 'Be still · tap to pause';
+    playChime();
+    if (selahSound === 'rain') startRain();
+
+    clearInterval(selahInterval);
+    selahInterval = setInterval(() => {
+      selahRemaining--;
+      updateTimerDisplay();
+      if (selahRemaining <= 0) {
+        pauseSelah();
+        stopRain();
+        playChime();
+        timerState.textContent = 'Silence complete';
+      }
+    }, 1000);
+  }
+
+  function pauseSelah() {
+    selahRunning = false;
+    clearInterval(selahInterval);
+    if (selahRemaining > 0) timerState.textContent = 'Paused · tap to resume';
+    stopRain();
+  }
+
+  timerWrap.addEventListener('click', () => {
+    if (selahRunning) pauseSelah();
+    else startSelah();
+  });
+
+  document.querySelectorAll('[data-dur]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-dur]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      pauseSelah();
+      selahDuration = Number(btn.dataset.dur);
+      selahRemaining = selahDuration;
+      timerState.textContent = 'Tap to begin';
+      updateTimerDisplay();
+    });
+  });
+
+  document.querySelectorAll('[data-sound]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-sound]').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selahSound = btn.dataset.sound;
+      if (selahRunning) {
+        if (selahSound === 'rain') startRain();
+        else stopRain();
+      }
+    });
+  });
+
+  /* ===========================================================
+     SCREEN 6: RESPOND, SAVE & GO IN PEACE
+     =========================================================== */
+  savePrayerBtn.addEventListener('click', () => {
+    savePrayerBtn.textContent = 'Saved ✓';
+    savePrayerBtn.classList.add('saved');
+    showToast('Added to Eliana’s Prayer room.');
+  });
+
+  saveJournalBtn.addEventListener('click', () => {
+    if (!journalInput.value.trim()) {
+      journalInput.value = `Sat with ${getActivePassage().ref} (${getActivePassage().translit}).`;
+    }
+    saveJournalBtn.textContent = 'Saved ✓';
+    saveJournalBtn.classList.add('saved');
+    showToast(`Saved to Eliana’s Journal, linked to ${getActivePassage().ref}.`);
+  });
+
+  widgetToggleRow.addEventListener('click', () => {
+    const on = widgetSwitch.classList.toggle('on');
+    widgetToggleRow.setAttribute('aria-checked', String(on));
+    showToast(on ? 'Pocket Word pinned to your lock screen widget today.' : 'Unpinned from today’s widget.');
+  });
+
+  document.getElementById('btnGoInPeace').addEventListener('click', () => {
+    playChime();
+    phone.classList.add('in-benediction');
+    benediction.classList.add('show');
+    stillnessKept = true;
+    keptBadge.classList.add('visible');
+
+    setTimeout(() => {
+      benediction.classList.remove('show');
+      phone.classList.remove('in-benediction');
+      go('threshold');
+    }, 2300);
+  });
+
+  /* ===========================================================
+     INIT
+     =========================================================== */
+  renderLieList();
+  syncPassageContent();
+  updateTimerDisplay();
+})();
+</script>
+</body>
+</html>
