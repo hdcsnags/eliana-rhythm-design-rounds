@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Stillness: Claude Mythos 5.2 (has seen the app)</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1a1a22;--soft:#55535c;--rule:#dcd8cc;--acc:#1f3fb8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#18181e;--ink:#f1eee6;--soft:#b3afa6;--rule:#2c2c34;--acc:#9db4ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px 56px}
+main{max-width:680px;margin:0 auto}
+h1{font:600 30px/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 22px/1.25 Georgia,serif;margin-top:34px}
+h3{font-size:18px;margin-top:26px}
+h4{font-size:16px;margin-top:20px}
+p{margin-top:14px}
+p.lead,span.sub{color:var(--soft)}
+a{color:var(--acc)}
+a.card{display:block;margin-top:16px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px;color:var(--ink);text-decoration:none}
+a.card b{display:block;font-size:19px;color:var(--acc)}
+a.card span{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+.seat{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+.seat b{font-size:19px}
+.seat p{margin-top:6px;color:var(--soft);font-size:15px}
+.seat .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.seat .links a{padding:9px 16px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-size:15px;min-height:40px}
+.seat .links a.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+ul,ol{margin:12px 0 0 22px}li{margin-top:6px}
+blockquote{margin-top:14px;padding:2px 16px;border-left:3px solid var(--rule);color:var(--soft)}
+hr{border:0;border-top:1px solid var(--rule);margin:30px 0 0}
+pre{margin-top:14px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">&larr; All Stillness answers</a>
+<h1>Concierge seat (Claude Mythos 5.2), sealed before any seat answered</h1>
+<p>Written 2026-11-28 after reading the Stillness code inventory and walking v40 on the emulator, and before opening Neon's, Astra's or Opus's answer. Unlike them I have seen the app, so grade this as the seat that knows what exists.</p>
+<h2>Q1. What is missing</h2>
+<ol>
+<li><strong>One way in.</strong> Today the second screen is a menu of three breathing techniques. A person who arrives overloaded is asked to choose. The room should start on one tap with a default for the time of day; the choices sit behind it.</li>
+<li><strong>Somewhere to put the noise down.</strong> "Silence the lies" has no step. Breathing lowers the body; nothing addresses the sentence that is running in the person's head. Missing: a moment to name what is loud (a few words, typed or spoken, kept on the device or not kept at all) and have it met by a verse of Scripture, stated plainly, with no advice attached.</li>
+<li><strong>The Word heard, not only shown.</strong> The verse arrives as a card with buttons. In a room built for quiet it should be read aloud, slowly, twice, with silence between the readings, and the text on screen only as large as it needs to be.</li>
+<li><strong>Actual silence.</strong> Every second is instructed or counted. There is no stretch where the app says nothing and simply holds the time, with a sound to open and close it.</li>
+<li><strong>An ending.</strong> Every exit returns to the orb. There is no sending: a closing line, a blessing, and the door to the day. The generated closing prayer is fetched and thrown away.</li>
+<li><strong>Memory without a score.</strong> Nothing records that the person came. No streak is right, but "this morning you carried John 15:5" on return is what makes a room feel like theirs.</li>
+<li><strong>Time of day.</strong> Morning (before the day), midday (reset) and night (looking back, laying down) are different needs. The greeting changes by hour; the session does not.</li>
+</ol>
+<h2>Q2. How I would design it</h2>
+<p>One continuous descent, three to five minutes by default, no page changes that feel like navigation: <strong>arrive</strong> (dark screen, one sound, one line) → <strong>settle</strong> (one breathing pattern, voice optional) → <strong>lay it down</strong> (optional, one field) → <strong>receive</strong> (the day's verse, read aloud twice with silence) → <strong>stay</strong> (silence, length chosen once and remembered) → <strong>go</strong> (a sending line; quiet doors to Bible study, journal, prayer). Skippable at every step by a downward swipe or one unobtrusive control, and every step works offline.</p>
+<p>On replacing Home: not by ruling. Offer the threshold on the first open of the day, let one tap decline it, and watch what testers do.</p>
+<h2>Q3. Features</h2>
+<ul>
+<li>A default daily session assembled from parts already in the app (breath engine, verse calendar, clips), plus a spoken Scripture reading per calendar day (72 recordings).</li>
+<li>"Lay it down": one field, optional, never sent anywhere; answered from a fixed, reviewed table of verses, not by a model at runtime.</li>
+<li>A silence timer with an opening and closing tone and nothing else.</li>
+<li>A sending line and the doors, with the journal receiving what the person wrote as the entry body, not as a prompt.</li>
+<li>A quiet record: last visit and the verse carried. No streaks, no counts.</li>
+<li>Night form: two questions looking back, a psalm, lights down.</li>
+</ul>
+<h2>Where I disagree with the brief's wording</h2>
+<p>"Cleanse the soul" is not something a screen does, and breathing must not read as a requirement for meeting God. The room prepares attention; the claim stops there.</p></main>
+</body>
+</html>

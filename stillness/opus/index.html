@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stillness Walkthrough</title>
+<style>
+  :root{
+    --page:#1a1714; --ink:#2b2520; --cap:#cfc6bb;
+    --dawn1:#f6eee3; --dawn2:#efe1cf; --gold:#b8894a; --gold2:#d9b47c;
+    --deep1:#2a2f3a; --deep2:#151820; --night:#07080b;
+    --serif: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    --sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--page);color:var(--cap);font-family:var(--sans)}
+  header{max-width:1200px;margin:0 auto;padding:32px 16px 8px}
+  header h1{font-family:var(--serif);font-weight:400;font-size:28px;margin:0 0 6px;color:#f3ebe0}
+  header p{margin:0;font-size:14px;line-height:1.5;max-width:720px}
+  .grid{display:flex;flex-wrap:wrap;gap:40px 32px;justify-content:center;padding:28px 16px 64px;max-width:1700px;margin:0 auto}
+  figure{margin:0;width:390px;max-width:100%}
+  figcaption{font-size:13px;line-height:1.45;margin-top:12px;color:var(--cap)}
+  figcaption b{color:#f3ebe0;font-weight:600}
+  .phone{width:390px;height:844px;max-width:100%;border-radius:44px;overflow:hidden;position:relative;
+    box-shadow:0 0 0 10px #0d0c0b,0 0 0 11px #3a342e,0 30px 60px rgba(0,0,0,.5);display:flex;flex-direction:column}
+  .status{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 28px;font-size:13px;font-weight:600;opacity:.7}
+  .body{flex:1;display:flex;flex-direction:column;padding:12px 32px 40px}
+  .leave{position:absolute;top:52px;right:24px;font-size:13px;opacity:.55}
+  .step{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.55;margin-top:24px}
+  .serif{font-family:var(--serif)}
+  h2{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.15;margin:14px 0 10px}
+  .lede{font-size:16px;line-height:1.5;opacity:.8;margin:0}
+  .spacer{flex:1}
+  .btn{display:block;width:100%;border:0;border-radius:28px;padding:17px;font-size:16px;font-family:var(--sans);font-weight:600;cursor:pointer}
+  .btn.primary{background:var(--ink);color:#f6eee3}
+  .btn.ghost{background:transparent;color:inherit;opacity:.65;font-weight:500;margin-top:8px}
+  .ref{font-size:13px;letter-spacing:.04em;opacity:.6;margin-top:10px}
+  /* themes */
+  .dawn{background:linear-gradient(180deg,var(--dawn1),var(--dawn2));color:var(--ink)}
+  .dusk{background:linear-gradient(180deg,#e9dccb,#c9b8a6);color:var(--ink)}
+  .deep{background:linear-gradient(180deg,var(--deep1),var(--deep2));color:#e9e3da}
+  .deep .btn.primary{background:#e9e3da;color:var(--deep2)}
+  .night{background:var(--night);color:#cfc8bd}
+  .morning{background:linear-gradient(180deg,#fbf5ea,#f4e4c8);color:var(--ink)}
+  .evening{background:linear-gradient(180deg,#1d2433,#0b0d14);color:#e3ddd3}
+  .evening .btn.primary{background:#e3ddd3;color:#0b0d14}
+  /* threshold */
+  .chips{display:flex;gap:10px;margin-top:28px}
+  .chip{flex:1;border:1px solid rgba(43,37,32,.25);border-radius:18px;padding:14px 0;text-align:center;cursor:pointer;background:transparent;color:inherit;font-family:var(--sans)}
+  .chip .n{font-family:var(--serif);font-size:26px;display:block}
+  .chip .u{font-size:12px;opacity:.65}
+  .chip.on{background:var(--ink);color:#f6eee3;border-color:var(--ink)}
+  .toggle{display:flex;align-items:center;justify-content:space-between;margin-top:26px;padding:16px 0;border-top:1px solid rgba(43,37,32,.12);border-bottom:1px solid rgba(43,37,32,.12);font-size:15px}
+  .sw{width:46px;height:28px;border-radius:14px;background:var(--gold);position:relative;cursor:pointer;flex:none}
+  .sw::after{content:"";position:absolute;top:3px;left:21px;width:22px;height:22px;border-radius:50%;background:#fff;transition:left .2s}
+  .sw.off{background:rgba(43,37,32,.2)}
+  .sw.off::after{left:3px}
+  .small{font-size:12px;opacity:.6;margin-top:8px;line-height:1.4}
+  /* breath */
+  .breath{width:220px;height:220px;margin:34px auto 26px;position:relative;display:flex;align-items:center;justify-content:center}
+  .breath .ring{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,rgba(217,180,124,.55),rgba(217,180,124,.08) 70%);animation:breathe 10s ease-in-out infinite}
+  .breath .word{position:relative;font-family:var(--serif);font-size:19px;text-align:center;line-height:1.35}
+  .breath .word span{display:block;transition:opacity .6s}
+  @keyframes breathe{0%,100%{transform:scale(.62)}45%,55%{transform:scale(1)}}
+  @media (prefers-reduced-motion:reduce){.breath .ring{animation:none;transform:scale(.85)}}
+  .heb{font-size:26px;font-family:"SBL Hebrew","Ezra SIL","Times New Roman",serif;direction:rtl}
+  .note{border-left:2px solid var(--gold);padding:4px 0 4px 14px;font-size:14px;line-height:1.5;margin-top:6px}
+  /* lies */
+  .lies{display:flex;flex-direction:column;gap:9px;margin-top:22px}
+  .lie{border:1px solid rgba(43,37,32,.2);border-radius:16px;padding:13px 16px;font-size:15px;cursor:pointer;background:rgba(255,255,255,.35);text-align:left;color:inherit;font-family:var(--sans)}
+  .lie.on{background:var(--ink);color:#f6eee3;border-color:var(--ink)}
+  .lie.quiet{background:transparent;border-style:dashed;opacity:.7}
+  /* truth */
+  .struck{font-family:var(--serif);font-size:20px;opacity:.35;text-decoration:line-through;text-decoration-thickness:1px;margin-top:22px}
+  .verse{font-family:var(--serif);font-size:23px;line-height:1.45;margin:18px 0 0}
+  .hold{width:88px;height:88px;margin:0 auto 10px;position:relative;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+  .hold svg{position:absolute;inset:0;transform:rotate(-90deg)}
+  .hold .lbl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;text-align:center;line-height:1.2;font-weight:600}
+  .holdcap{text-align:center;font-size:13px;opacity:.7}
+  /* confession */
+  textarea{width:100%;height:150px;margin-top:20px;border-radius:16px;border:1px solid rgba(233,227,218,.2);background:rgba(255,255,255,.05);color:inherit;font-family:var(--serif);font-size:17px;line-height:1.5;padding:14px;resize:none;transition:opacity 1.6s,filter 1.6s}
+  textarea.gone{opacity:0;filter:blur(6px)}
+  .promise{display:flex;gap:8px;align-items:flex-start;font-size:13px;opacity:.7;margin-top:10px;line-height:1.4}
+  /* word */
+  .passage{font-family:var(--serif);font-size:27px;line-height:1.5;margin-top:22px}
+  .passage .w{cursor:pointer;border-radius:4px;transition:background .3s}
+  .passage .w:hover{background:rgba(184,137,74,.15)}
+  .passage .w.on{background:rgba(184,137,74,.32)}
+  .again{font-size:14px;opacity:.65;margin-top:14px;font-style:italic}
+  /* still */
+  .still{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .tring{width:180px;height:180px;position:relative}
+  .tring svg{transform:rotate(-90deg)}
+  .tring .w{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:30px;color:#e8e0d2}
+  .stillverse{font-family:var(--serif);font-size:16px;opacity:.45;margin-top:40px;line-height:1.5}
+  .end{font-size:12px;opacity:.35;margin-top:auto}
+  /* respond */
+  .seed{background:rgba(255,255,255,.55);border-radius:18px;padding:18px;font-family:var(--serif);font-size:18px;line-height:1.5;margin-top:22px}
+  .seed .blank{border-bottom:1px solid rgba(43,37,32,.35);padding:0 4px;opacity:.6}
+  .opts{display:flex;flex-direction:column;gap:10px;margin-top:24px}
+  .opt{display:flex;align-items:center;gap:14px;padding:16px;border-radius:18px;border:1px solid rgba(43,37,32,.18);font-size:16px}
+  .opt small{display:block;font-size:12px;opacity:.6;margin-top:2px}
+  .ico{width:36px;height:36px;border-radius:50%;background:rgba(184,137,74,.18);display:flex;align-items:center;justify-content:center;flex:none}
+  /* carry */
+  .card{border-radius:24px;padding:28px 24px;background:linear-gradient(160deg,#2b2520,#4a3b2c);color:#f6eee3;margin-top:24px;box-shadow:0 14px 30px rgba(43,37,32,.25)}
+  .card .big{font-family:var(--serif);font-size:25px;line-height:1.35}
+  .card .heb{font-size:22px;opacity:.8;display:block;margin-bottom:10px}
+  .card .ref{color:#d9b47c;opacity:1}
+  .row{display:flex;gap:10px;margin-top:16px}
+  .pill{flex:1;text-align:center;padding:12px 6px;border-radius:16px;border:1px solid rgba(43,37,32,.22);font-size:13px;font-weight:600}
+  .tonight{font-size:13px;opacity:.65;text-align:center;margin-top:14px}
+  /* evening */
+  .q{font-family:var(--serif);font-size:19px;margin-top:22px}
+  .line{height:44px;border-bottom:1px solid rgba(227,221,211,.2)}
+  .moon{width:54px;height:54px;border-radius:50%;box-shadow:-12px 6px 0 0 #e3ddd3;margin:20px 0 0 14px;opacity:.85}
+</style>
+</head>
+<body>
+<header>
+  <h1>Stillness: a morning walk, and its evening return</h1>
+  <p>Opus 5.5. Ten screens at 390×844. The light gets darker as the walk goes deeper and returns to morning when you leave. Scripture is quoted from the KJV for the mockup; the shipped room would use the app's own translation. Try these: choose a length, pick what's loud, press and hold to set it down, let go of a confession, tap the word that stayed.</p>
+</header>
+
+<div class="grid">
+
+<!-- 1 Threshold -->
+<figure>
+<div class="phone dawn">
+  <div class="status"><span>6:42</span><span>●●● ▮</span></div>
+  <div class="body">
+    <div class="step">Stillness</div>
+    <h2>Good morning.<br>Come in and be still.</h2>
+    <p class="lede">How long do you have?</p>
+    <div class="chips" id="len">
+      <button class="chip"><span class="n">3</span><span class="u">minutes</span></button>
+      <button class="chip on"><span class="n">10</span><span class="u">minutes</span></button>
+      <button class="chip"><span class="n">20</span><span class="u">minutes</span></button>
+    </div>
+    <div class="toggle"><span>Silence notifications while I'm here</span><div class="sw" id="sw"></div></div>
+    <div class="small">They come back on when you leave Stillness.</div>
+    <div class="spacer"></div>
+    <button class="btn primary">Enter</button>
+    <button class="btn ghost">Not now, open the app</button>
+  </div>
+</div>
+<figcaption><b>0 · Threshold.</b> Three lengths, so a busy morning still gets a walk. "Not now" is always there, so opening into Stillness never traps anyone.</figcaption>
+</figure>
+
+<!-- 2 Let go -->
+<figure>
+<div class="phone dawn">
+  <div class="status"><span>6:42</span><span>●●● ▮</span></div>
+  <div class="leave">Leave</div>
+  <div class="body">
+    <div class="step">Let go</div>
+    <h2>Let your hands fall.</h2>
+    <div class="breath"><div class="ring"></div><div class="word" id="bw"><span>Breathe in<br><em>The LORD is my shepherd</em></span></div></div>
+    <div class="note">
+      <span class="heb">הַרְפּוּ</span> <i>harpû</i>: "be still" in Psalm 46:10. It means <b>let go, let your hands drop, stop fighting</b>. Not "go blank". Put it down, and look at Him.
+    </div>
+    <div class="spacer"></div>
+    <div class="holdcap">Breath 2 of 5 · close your eyes if you like, you'll feel each breath</div>
+  </div>
+</div>
+<figcaption><b>1 · Let go.</b> A breath prayer from Psalm 23:1 paces the breathing. A soft haptic pulse marks each inhale. The Hebrew sets the meaning of the whole room: set it down, then turn.</figcaption>
+</figure>
+
+<!-- 3 Name it -->
+<figure>
+<div class="phone dusk">
+  <div class="status"><span>6:43</span><span>●●● ▮</span></div>
+  <div class="leave">Leave</div>
+  <div class="body">
+    <div class="step">Name it</div>
+    <h2>What's been talking loudest this morning?</h2>
+    <div class="lies" id="lies">
+      <button class="lie on">It all depends on me.</button>
+      <button class="lie">I'm not enough.</button>
+      <button class="lie">I've gone too far.</button>
+      <button class="lie">God is far away.</button>
+      <button class="lie">I'm afraid of what's coming.</button>
+      <button class="lie">I'm grieving.</button>
+      <button class="lie quiet">Something else</button>
+      <button class="lie quiet">I'd rather not say</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="small">"…bringing into captivity every thought to the obedience of Christ." 2 Corinthians 10:5</div>
+  </div>
+</div>
+<figcaption><b>2 · Name it.</b> A lie that's never named is hard to answer. "I'm grieving" leads to the lament psalms, because some mornings aren't a lie to correct but a sorrow to bring.</figcaption>
+</figure>
+
+<!-- 4 Truth answers -->
+<figure>
+<div class="phone dusk">
+  <div class="status"><span>6:44</span><span>●●● ▮</span></div>
+  <div class="leave">Leave</div>
+  <div class="body">
+    <div class="step">Truth answers</div>
+    <div class="struck" id="struck">It all depends on me.</div>
+    <p class="verse">Except the LORD build the house, they labour in vain that build it… It is vain for you to rise up early, to sit up late, to eat the bread of sorrows: for so he giveth his beloved sleep.</p>
+    <div class="ref">PSALM 127:1–2</div>
+    <p class="verse" style="font-size:19px;margin-top:22px">Come unto me, all ye that labour and are heavy laden, and I will give you rest.</p>
+    <div class="ref">MATTHEW 11:28</div>
+    <div class="spacer"></div>
+    <div class="hold" id="hold">
+      <svg width="88" height="88"><circle cx="44" cy="44" r="40" fill="none" stroke="rgba(43,37,32,.15)" stroke-width="4"/><circle id="holdc" cx="44" cy="44" r="40" fill="none" stroke="#2b2520" stroke-width="4" stroke-dasharray="251.3" stroke-dashoffset="251.3" stroke-linecap="round"/></svg>
+      <div class="lbl" id="holdl">Hold</div>
+    </div>
+    <div class="holdcap" id="holdcap">Press and hold to set it down</div>
+  </div>
+</div>
+<figcaption><b>3 · Truth answers.</b> God's word answers, never an affirmation the app made up. Holding takes two seconds: long enough to mean it. When the hold finishes, the lie fades.</figcaption>
+</figure>
+
+<!-- 5 Clean hands -->
+<figure>
+<div class="phone deep">
+  <div class="status"><span>6:45</span><span>●●● ▮</span></div>
+  <div class="leave">Leave</div>
+  <div class="body">
+    <div class="step">Clean hands · optional</div>
+    <h2 id="ch">Is anything between you and God?</h2>
+    <p class="lede" id="chl">Tell Him. Then let it go.</p>
+    <textarea id="conf" placeholder="Lord, I…"></textarea>
+    <div class="promise">🔒 <span>This is never saved and never sent anywhere. Not to us, not to the companion. It disappears when you let go.</span></div>
+    <div class="ref" style="margin-top:18px">"If we confess our sins, he is faithful and just to forgive us our sins, and to cleanse us from all unrighteousness." 1 JOHN 1:9</div>
+    <div class="spacer"></div>
+    <button class="btn primary" id="letgo">Let it go</button>
+    <button class="btn ghost">Not today</button>
+  </div>
+</div>
+<figcaption><b>3b · Clean hands.</b> The copy points past the screen: <i>He</i> forgives, the app doesn't. Skipped in the 3-minute walk. After "Let it go" the text blurs away and Lamentations 3:22–23 appears.</figcaption>
+</figure>
+
+<!-- 6 The Word -->
+<figure>
+<div class="phone deep">
+  <div class="status"><span>6:46</span><span>●●● ▮</span></div>
+  <div class="leave">Leave</div>
+  <div class="body">
+    <div class="step">The Word · today</div>
+    <div class="passage" id="psg"></div>
+    <div class="ref">ISAIAH 26:3</div>
+    <div class="again">Read it once. Now once more, slower.</div>
+    <div class="note" style="margin-top:22px;border-color:#d9b47c">
+      "Perfect peace" is <span class="heb" style="font-size:20px">שָׁלוֹם שָׁלוֹם</span>, <i>shalom shalom</i>: peace, peace. "Stayed" is <i>sāmûk</i>, leaned upon, held up.
+    </div>
+    <div class="spacer"></div>
+    <p class="lede" style="text-align:center;font-size:15px">Which word stayed with you? Tap it.</p>
+  </div>
+</div>
+<figcaption><b>4 · The Word.</b> The verse of the day, read the slow way (Lectio Divina in miniature). One note from the study mode's Hebrew, no more. Scholarship waits until after the walk.</figcaption>
+</figure>
+
+<!-- 7 Be still -->
+<figure>
+<div class="phone night">
+  <div class="status" style="opacity:.25"><span>6:47</span><span>●●● ▮</span></div>
+  <div class="body">
+    <div class="still">
+      <div class="tring">
+        <svg width="180" height="180"><circle cx="90" cy="90" r="86" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="2"/><circle cx="90" cy="90" r="86" fill="none" stroke="rgba(217,180,124,.55)" stroke-width="2" stroke-dasharray="540.4" stroke-dashoffset="190" stroke-linecap="round"/></svg>
+        <div class="w" id="stillw">stayed</div>
+      </div>
+      <div class="stillverse">Be still, and know that I am God.</div>
+    </div>
+    <div class="end" style="text-align:center">End early</div>
+  </div>
+</div>
+<figcaption><b>5 · Be still.</b> Real silence. Nothing moves except a thin ring. The only word on screen is the one they chose. Two minutes in the 10-minute walk; ends with a single soft haptic, not a chime.</figcaption>
+</figure>
+
+<!-- 8 Respond -->
+<figure>
+<div class="phone dawn">
+  <div class="status"><span>6:49</span><span>●●● ▮</span></div>
+  <div class="leave">Leave</div>
+  <div class="body">
+    <div class="step">Respond</div>
+    <h2>Speak to Him, if you'd like.</h2>
+    <div class="seed">Lord, my mind keeps running to <span class="blank">&nbsp;work, and whether it's enough&nbsp;</span>. Today I lean it on You.</div>
+    <div class="small">A place to start. Change it or clear it.</div>
+    <div class="opts">
+      <div class="opt"><div class="ico">🙏</div><div>Pray<small>Opens prayer with this line</small></div></div>
+      <div class="opt"><div class="ico">✎</div><div>Write it down<small>Journal entry with Isaiah 26:3 and "stayed"</small></div></div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn primary">I'm ready for the day</button>
+  </div>
+</div>
+<figcaption><b>6 · Respond.</b> Prayer and the journal open already filled in, so responding takes one tap. Both are optional; "I'm ready" is the default. The confession is never carried into the journal.</figcaption>
+</figure>
+
+<!-- 9 Carry -->
+<figure>
+<div class="phone morning">
+  <div class="status"><span>6:50</span><span>●●● ▮</span></div>
+  <div class="body">
+    <div class="step">Go in peace</div>
+    <h2>Take this with you.</h2>
+    <div class="card">
+      <span class="heb">שָׁלוֹם שָׁלוֹם</span>
+      <div class="big">Perfect peace, for the mind that leans on You.</div>
+      <div class="ref">ISAIAH 26:3</div>
+    </div>
+    <div class="row">
+      <div class="pill">Lock screen</div>
+      <div class="pill">Remind me at 3 pm</div>
+    </div>
+    <div class="spacer"></div>
+    <button class="btn primary">Go into your day</button>
+    <div class="tonight">Come back tonight to lie down in peace.</div>
+    <div class="small" style="text-align:center">Go deeper into Isaiah 26 →</div>
+  </div>
+</div>
+<figcaption><b>6 · Go.</b> The light comes back to morning. One line goes out with them. The study link only appears now. No streak, no "day 14", nothing to keep up.</figcaption>
+</figure>
+
+<!-- 10 Evening -->
+<figure>
+<div class="phone evening">
+  <div class="status"><span>10:18</span><span>●●● ▮</span></div>
+  <div class="leave">Leave</div>
+  <div class="body">
+    <div class="moon"></div>
+    <div class="step">Evening Stillness</div>
+    <h2>Lie down in peace.</h2>
+    <p class="lede">This morning: <i>"perfect peace, for the mind stayed on Thee."</i></p>
+    <div class="q">Where did the truth hold today?</div>
+    <div class="line"></div>
+    <div class="q">What got in?</div>
+    <div class="line"></div>
+    <div class="spacer"></div>
+    <p class="verse" style="font-size:18px">I will both lay me down in peace, and sleep: for thou, LORD, only makest me dwell in safety.</p>
+    <div class="ref">PSALM 4:8</div>
+    <div style="height:18px"></div>
+    <button class="btn primary">Goodnight</button>
+  </div>
+</div>
+<figcaption><b>☾ · Evening.</b> The lies come back at night, so the room does too. Two questions (the Examen, kept small) close the loop on the morning's word. The screen ends dark, ready for sleep.</figcaption>
+</figure>
+
+</div>
+
+<script>
+  // length chips
+  document.querySelectorAll('#len .chip').forEach(c=>c.onclick=()=>{
+    document.querySelectorAll('#len .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');});
+  document.getElementById('sw').onclick=e=>e.currentTarget.classList.toggle('off');
+
+  // breath words
+  const bw=document.getElementById('bw');let inhale=true;
+  setInterval(()=>{inhale=!inhale;bw.innerHTML=inhale?'<span>Breathe in<br><em>The LORD is my shepherd</em></span>':'<span>Breathe out<br><em>I shall not want</em></span>';},5000);
+
+  // lies -> truth screen
+  const struck=document.getElementById('struck');
+  document.querySelectorAll('#lies .lie').forEach(l=>l.onclick=()=>{
+    document.querySelectorAll('#lies .lie').forEach(x=>x.classList.remove('on'));l.classList.add('on');
+    if(!l.classList.contains('quiet')) struck.textContent=l.textContent;});
+
+  // hold to set down
+  const hold=document.getElementById('hold'),hc=document.getElementById('holdc'),hl=document.getElementById('holdl'),hcap=document.getElementById('holdcap');
+  let t0=0,raf=0,done=false;const C=251.3,DUR=2000;
+  function tick(){const p=Math.min(1,(performance.now()-t0)/DUR);hc.style.strokeDashoffset=C*(1-p);
+    if(p<1){raf=requestAnimationFrame(tick);}else{done=true;struck.style.transition='opacity 1.4s';struck.style.opacity=0;hl.textContent='Set down';hcap.textContent='Cast all your care upon him; for he careth for you. 1 Peter 5:7';}}
+  function start(e){e.preventDefault();if(done)return;t0=performance.now();raf=requestAnimationFrame(tick);}
+  function stop(){if(done)return;cancelAnimationFrame(raf);hc.style.strokeDashoffset=C;}
+  hold.addEventListener('pointerdown',start);['pointerup','pointerleave','pointercancel'].forEach(ev=>hold.addEventListener(ev,stop));
+
+  // confession let go
+  document.getElementById('letgo').onclick=()=>{
+    const ta=document.getElementById('conf');ta.classList.add('gone');
+    setTimeout(()=>{ta.value='';document.getElementById('ch').textContent='It is gone.';
+      document.getElementById('chl').innerHTML='"His compassions fail not. They are new every morning: great is thy faithfulness." <span style="opacity:.6">Lamentations 3:22–23</span>';},1600);};
+
+  // passage word tap
+  const words="Thou wilt keep him in perfect peace, whose mind is stayed on thee: because he trusteth in thee.".split(' ');
+  const psg=document.getElementById('psg'),stillw=document.getElementById('stillw');
+  words.forEach((w,i)=>{const s=document.createElement('span');s.className='w'+(w==='stayed'?' on':'');s.textContent=w;
+    s.onclick=()=>{psg.querySelectorAll('.w').forEach(x=>x.classList.remove('on'));s.classList.add('on');stillw.textContent=w.replace(/[^A-Za-z']/g,'');};
+    psg.appendChild(s);if(i<words.length-1)psg.appendChild(document.createTextNode(' '));});
+</script>
+</body>
+</html>

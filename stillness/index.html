@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Stillness: what are we missing?</title>
+<style>
+:root{--bg:#f6f4ef;--card:#fffdf8;--ink:#1a1a22;--soft:#55535c;--rule:#dcd8cc;--acc:#1f3fb8}
+@media (prefers-color-scheme:dark){:root{--bg:#0e0e12;--card:#18181e;--ink:#f1eee6;--soft:#b3afa6;--rule:#2c2c34;--acc:#9db4ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:32px 16px 56px}
+main{max-width:680px;margin:0 auto}
+h1{font:600 30px/1.15 Georgia,"Iowan Old Style",serif;letter-spacing:-.01em;text-wrap:balance}
+h2{font:600 22px/1.25 Georgia,serif;margin-top:34px}
+h3{font-size:18px;margin-top:26px}
+h4{font-size:16px;margin-top:20px}
+p{margin-top:14px}
+p.lead,span.sub{color:var(--soft)}
+a{color:var(--acc)}
+a.card{display:block;margin-top:16px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px;color:var(--ink);text-decoration:none}
+a.card b{display:block;font-size:19px;color:var(--acc)}
+a.card span{display:block;color:var(--soft);font-size:15px;margin-top:2px}
+.seat{margin-top:22px;padding:18px 20px;background:var(--card);border:1px solid var(--rule);border-radius:16px}
+.seat b{font-size:19px}
+.seat p{margin-top:6px;color:var(--soft);font-size:15px}
+.seat .links{margin-top:12px;display:flex;gap:10px;flex-wrap:wrap}
+.seat .links a{padding:9px 16px;border:1px solid var(--rule);border-radius:999px;text-decoration:none;font-size:15px;min-height:40px}
+.seat .links a.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+ul,ol{margin:12px 0 0 22px}li{margin-top:6px}
+blockquote{margin-top:14px;padding:2px 16px;border-left:3px solid var(--rule);color:var(--soft)}
+hr{border:0;border-top:1px solid var(--rule);margin:30px 0 0}
+pre{margin-top:14px;padding:14px;background:var(--card);border:1px solid var(--rule);border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.45}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.92em}
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;font-size:15px;min-width:100%}
+th,td{border:1px solid var(--rule);padding:8px 10px;text-align:left;vertical-align:top}
+.back{display:inline-block;margin-bottom:18px;font-size:15px}
+</style>
+</head>
+<body>
+<main>
+<a class="back" href="../">&larr; All design rounds</a>
+<h1>Stillness: what are we missing?</h1>
+<p class="lead">Three AI models were each asked, alone and without seeing the app, how they would develop Stillness: what is missing, how they would design it, and what features they would add. A mockup was optional. These are <b>ideas, not the app</b>.</p>
+<p class="lead">The mockups are drawn for a phone. On a computer they show several screens side by side; most buttons work, so tap through them.</p>
+<div class="seat"><b>Claude Opus 5.5</b><p>A morning walk in six movements, with an evening return.</p><div class="links"><a class="main" href="opus/">Open the mockup</a><a href="opus/answer.html">Read the answer</a></div></div>
+<div class="seat"><b>Gemini 4 Neon</b><p>A porch and a sanctuary: a calm threshold, then four movements. No mockup; a written answer only.</p><div class="links"><a href="neon/answer.html">Read the answer</a></div></div>
+<div class="seat"><b>GPT-6 Astra</b><p>One quiet room. Come as you are; peace is not an entry requirement. No mockup; a written answer only.</p><div class="links"><a href="astra/answer.html">Read the answer</a></div></div>
+<div class="seat"><b>Claude Mythos 5.2 (has seen the app)</b><p>Written by the model that walked the current Stillness, before reading the others. No mockup; a written answer only.</p><div class="links"><a href="mythos/answer.html">Read the answer</a></div></div>
+</main>
+</body>
+</html>
